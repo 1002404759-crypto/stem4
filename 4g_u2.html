@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מעבדת ה-STEM: מיקרוביט - חלק 2 (חוקרים וממציאים)</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --science: #16a34a;
+            --math: #dc2626;
+            --code: #2563eb;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #e0f2fe;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stem-triangle {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+
+        .student-form {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .student-form div { display: flex; align-items: center; gap: 6px; font-weight: bold; }
+        .student-form input, .student-form select { padding: 6px; border-radius: 4px; border: 1px solid #cbd5e1; }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border: none;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active { background: var(--primary); color: white; }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 20px;
+        }
+
+        @media (max-width: 920px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .lesson-page { display: none; }
+        .lesson-page.active { display: block; }
+
+        /* חיזוק והדגשת מטרות ותיבות */
+        .lesson-goal {
+            background: #e0f2fe;
+            border-right: 5px solid #0284c7;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+            color: #0369a1;
+        }
+
+        .curriculum-topic {
+            background: #f3e8ff;
+            border-right: 4px solid #a855f7;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            color: #6b21a8;
+            font-weight: bold;
+        }
+
+        .did-you-know {
+            background: #fef9c3;
+            border-right: 4px solid #eab308;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 0.95em;
+            color: #854d0e;
+            line-height: 1.5;
+        }
+
+        .station {
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: var(--bg);
+            border-right: 5px solid;
+        }
+
+        .st-science { border-color: var(--science); }
+        .st-math { border-color: var(--math); }
+        .st-code { border-color: var(--code); }
+
+        .st-title { font-weight: bold; font-size: 1.15em; margin-bottom: 10px; }
+
+        .question-box {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .check-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        .feedback { font-weight: bold; margin-right: 8px; }
+
+        .makecode-block {
+            background: #1e293b;
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: monospace;
+            line-height: 1.7;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .b-in { background: #e01281; padding: 2px 6px; border-radius: 4px; }
+        .b-mu { background: #e63956; padding: 2px 6px; border-radius: 4px; }
+        .b-ba { background: #007acc; padding: 2px 6px; border-radius: 4px; }
+        .b-lo { background: #00a4a6; padding: 2px 6px; border-radius: 4px; }
+        .b-lp { background: #009900; padding: 2px 6px; border-radius: 4px; }
+        .b-rd { background: #e3008c; padding: 2px 6px; border-radius: 4px; }
+        .b-va { background: #d83b01; padding: 2px 6px; border-radius: 4px; }
+
+        .solution-box {
+            background: #fef3c7;
+            border-right: 4px solid #f59e0b;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+
+        /* Simulator Styles */
+        .simulator {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 16px;
+            color: white;
+            text-align: center;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .board {
+            width: 220px;
+            height: 220px;
+            background: #1e293b;
+            border: 3px solid #38bdf8;
+            border-radius: 20px;
+            margin: 0 auto 12px;
+            position: relative;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .led-matrix {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            width: 130px;
+            margin: 15px auto;
+        }
+
+        .led {
+            width: 18px;
+            height: 18px;
+            background: #334155;
+            border-radius: 50%;
+        }
+
+        .led.on { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+        .btn-mb {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #475569;
+            border: 2px solid white;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 90px;
+        }
+
+        .btn-a { left: 10px; }
+        .btn-b { right: 10px; }
+
+        .pins {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            border-top: 1px dashed #475569;
+            padding-top: 6px;
+        }
+
+        .pin { background: #eab308; color: black; padding: 2px 6px; border-radius: 3px; font-size: 0.75em; font-weight: bold; cursor: pointer; }
+
+        .sim-controls { text-align: right; font-size: 0.85em; margin-top: 10px; }
+        .sim-controls label { display: block; margin-top: 6px; }
+        .sim-controls input[type="range"] { width: 100%; }
+
+        .action-btn {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .status-bar {
+            background: #334155;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.85em;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📘 מעבדת ה-STEM: מיקרוביט - מחשב קטן, רעיונות גדולים</h1>
+        <div>חוברת עבודה אישית – כיתה ד' | חלק 2: חוקרים וממציאים</div>
+        <div class="stem-triangle">
+            <strong>🌟 משולש ה-STEM החוקר שלנו:</strong><br>
+            🟢 <strong>מדעים:</strong> חוקרים תופעות טבע, גלי קול, מגנטיות, חשמל ותקשורת.<br>
+            🔴 <strong>מתמטיקה:</strong> מודדים זוויות, תדרים, סדרות מחזוריות וערכי סף.<br>
+            🟦 <strong>תכנות וחשיבה מחשובית:</strong> בונים לולאות, מודדים מוליכות, משדרים ברדיו ומפתחים אלגוריתמים חכמים.
+        </div>
+    </header>
+
+    <div class="student-form">
+        <div><label>שם התלמיד/ה:</label> <input type="text" id="stName"></div>
+        <div><label>כיתה:</label> <input type="text" id="stClass" style="width:60px;"></div>
+        <div>
+            <label>תפקיד במעבדה:</label>
+            <select id="stRole">
+                <option value="programmer">מתכנת / ת</option>
+                <option value="navigator">נווט / ת</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab(1)">🎵 שיעור 1: גלי קול</button>
+        <button class="tab-btn" onclick="showTab(2)">🧲 שיעור 2: המצפן</button>
+        <button class="tab-btn" onclick="showTab(3)">🔄 שיעור 3: לולאות</button>
+        <button class="tab-btn" onclick="showTab(4)">⚡ שיעור 4: מוליכות</button>
+        <button class="tab-btn" onclick="showTab(5)">📻 שיעור 5: רדיו</button>
+        <button class="tab-btn" onclick="showTab(6)">🤖 שיעור 6: בינה מלאכותית</button>
+        <button class="tab-btn" onclick="showTab(7)">🏆 שיעור 7: עיר חכמה</button>
+    </div>
+
+    <div class="main-grid">
+        <div id="lessons">
+
+            <!-- LESSON 1 -->
+            <div id="p1" class="lesson-page active">
+                <div class="lesson-goal">
+                    🎯 <strong>מטרת השיעור:</strong> התלמיד יתכנת אירועי קלט שונים להשמעת תדרים וצלילים מותאמים אישית, תוך הבנת הקשר בין תדר הגל לגובה הצליל.
+                </div>
+                <h2>🎵 שיעור 1: גלי קול ומוזיקה דיגיטלית (תדרים, אקוסטיקה וצלילים)</h2>
+                
+                <div class="station st-science">
+                    <div class="st-title">🟢 תחנה 1: מעבדת מדעים - "איך נוצר קול?"</div>
+                    <p><strong>המשימה:</strong> הניחו אצבעות קלות על הגרון שלכם ודברו בקול רם. מה אתם מרגישים?</p>
+                    <p>הרגשתם רטט? הקול נוצר בעזרת תנודות (רעידות) של חומר באוויר, הנקראות גלי קול. ככל שהרטט מהיר יותר, הצליל נשמע גבוה יותר (צפצוף), וכשהרטט איטי - הצליל נמוך (באס).</p>
+                    <div class="question-box">
+                        <label>מה קורה כשאנחנו מקישים על סרגל שנשען על שולחן?</label><br>
+                        <input type="text" id="q1_1" style="width:70%;">
+                        <button class="check-btn" onclick="checkAnswer('q1_1', 'רטט', 'fb1_1')">בדוק תשובה</button>
+                        <span id="fb1_1" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-math">
+                    <div class="st-title">🔴 תחנה 2: מעבדת מתמטיקה - "מחשבים תדרים (Hz)"</div>
+                    <p><strong>המשימה:</strong> תדר הקול נמדד ביחידה שנקראת הרץ (Hz). תדר של 440 Hz מייצר את הצליל "לה" (A). אם נכפיל את התדר ב-2, נקבל את הצליל "לה" באוקטבה אחת גבוהה יותר!</p>
+                    <div class="question-box">
+                        <label>חשבו: מהו התדר של הצליל "לה" הגבוה? התרגיל: 440 × 2 = ______ Hz</label><br>
+                        <input type="number" id="q1_2" style="width:100px;"> Hz
+                        <button class="check-btn" onclick="checkNum('q1_2', 880, 'fb1_2')">בדוק תשובה</button>
+                        <span id="fb1_2" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-code">
+                    <div class="st-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית - "סינתיסייזר דיגיטלי" (MakeCode)</div>
+                    <div class="curriculum-topic">📌 נושא בתכנית השנתית בתכנות: הפקת פלט קולי, שליטה בתדרים ונגינת תווים.</div>
+                    
+                    <div class="did-you-know">
+                        💡 <strong>הידעת?</strong> כל מוזיקה דיגיטלית שאנו שומעים ביוטיוב או במשחקים מורכבת מזרמים חשמליים שנשלחים לרמקול בתדרים מדויקים בתוך שברירי שנייה!
+                    </div>
+
+                    <p><strong>המשימה הראשית - נגנית הצלילים:</strong></p>
+                    <div class="makecode-block">
+                        <span class="b-in">on button [A] pressed</span><br>
+                        └─ <span class="b-mu">play tone [Middle C] for [1] beat</span><br><br>
+                        <span class="b-in">on button [B] pressed</span><br>
+                        └─ <span class="b-mu">ring tone [523] (Hz)</span>
+                    </div>
+
+                    <div class="solution-box">
+                        ⭐ <strong>אתגר העשרה לקבוצות שסיימו (משימת אקסטרה):</strong><br>
+                        תכנתו את כפתור A+B כך שינגן סולם תווים עולה (דו, רה, מי, פה, סול) בעזרת בלוקי מוזיקה ברצף!<br><br>
+                        🔑 <strong>פתרון לאתגר ההעשרה:</strong><br>
+                        תחת האירוע <code>[כאשר כפתור A+B נלחץ]</code>, שמים 5 בלוקים של <code>[נגן צליל]</code> ברצף התווים: Middle C → Middle D → Middle E → Middle F → Middle G.
+                    </div>
+                </div>
+            </div>
+
+            <!-- LESSON 2 -->
+            <div id="p2" class="lesson-page">
+                <div class="lesson-goal">
+                    🎯 <strong>מטרת השיעור:</strong> קריאת נתוני כיוון במעליות והצגת חץ או אות המציגים את כיוון הצפון לפי זוויות.
+                </div>
+                <h2>🧲 שיעור 2: סודות המגנט והמצפן (מגנטיות, זוויות וקואורדינטות)</h2>
+
+                <div class="station st-science">
+                    <div class="st-title">🟢 תחנה 1: מעבדת מדעים - "השדה המגנטי של כדור הארץ"</div>
+                    <p>כדור הארץ שלנו הוא כמו מגנט ענק! יש לו קוטב צפוני וקוטב דרומי. המצפן עובד מכיוון שמחט מגנטית נמשכת תמיד אל הקוטב המגנטי.</p>
+                    <div class="question-box">
+                        <label>הביאו מגנט קטן ליד המיקרוביט. מה לדעתכם יקרה לחיישן המובנה שלו?</label><br>
+                        <input type="text" id="q2_1" style="width:70%;">
+                        <button class="check-btn" onclick="checkAnswer('q2_1', 'יזייף', 'fb2_1')">בדוק תשובה</button>
+                        <span id="fb2_1" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-math">
+                    <div class="st-title">🔴 תחנה 2: מעבדת מתמטיקה - "עיגול המעליות (360°)"</div>
+                    <p>במעגל שלם יש 360°. צפון = 0° (או 360°), מזרח = 90°, דרום = 180°, מערב = 270°.</p>
+                    <div class="question-box">
+                        <label>אם המצפן מראה 90°, לאיזה כיוון אנו פונים?</label>
+                        <select id="q2_2">
+                            <option value="">בחר...</option>
+                            <option value="east">מזרח</option>
+                            <option value="south">דרום</option>
+                        </select>
+                        <button class="check-btn" onclick="checkSelect('q2_2', 'east', 'fb2_2')">בדוק תשובה</button>
+                        <span id="fb2_2" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-code">
+                    <div class="st-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית - "המצפן הדיגיטלי" (MakeCode)</div>
+                    <div class="curriculum-topic">📌 נושא בתכנית השנתית בתכנות: קריאה מחיישן זוויתי, כיול (Calibration) והתאמת התצוגה לפי תנאי.</div>
+                    
+                    <div class="did-you-know">
+                        💡 <strong>הידעת?</strong> כשמפעילים את המצפן במיקרוביט בפעם הראשונה, צריך לחבר את הנקודות על המסך (כיול). הפעולה הזו מלמדת את החיישן להבדיל בין השדה המגנטי של כדור הארץ לבין מגנטים אחרים בסביבה.
+                    </div>
+
+                    <p><strong>המשימה הראשית - בונים מצפן:</strong></p>
+                    <div class="makecode-block">
+                        <span class="b-ba">forever</span><br>
+                        ├─ <span class="b-va">set [degrees] to [input: compass heading (°)]</span><br>
+                        └─ <span class="b-lo">if <[degrees] < 45 or [degrees] > 315> then</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;├─ <span class="b-ba">show string ["N"]</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└─ <span class="b-lo">else: show icon [No / X]</span>
+                    </div>
+
+                    <div class="solution-box">
+                        ⭐ <strong>אתגר העשרה לקבוצות שסיימו (משימת אקסטרה):</strong><br>
+                        הוסיפו תנאי נוסף לקוד: אם הזווית היא בין 135° ל-225°, שהמסך יציג את האות "S" (דרום).<br><br>
+                        🔑 <strong>פתרון לאתגר ההעשרה:</strong><br>
+                        מוסיפים ענף תנאי <code>else if</code>: אם <code>degrees > 135</code> וגם <code>degrees < 225</code> ➔ הראה מחרוזת "S".
+                    </div>
+                </div>
+            </div>
+
+            <!-- LESSON 3 -->
+            <div id="p3" class="lesson-page">
+                <div class="lesson-goal">
+                    🎯 <strong>מטרת השיעור:</strong> שימוש בלולאות ספורות (Repeat Loops) לקיצור קוד, ייעול אלגוריתמי ויצירת אפקטים מחזוריים.
+                </div>
+                <h2>🔄 שיעור 3: מחזוריות בטבע ולולאות (מחזורים, סדרות ולולאות)</h2>
+
+                <div class="station st-science">
+                    <div class="st-title">🟢 תחנה 1: מעבדת מדעים - "קצב הלב והמחזוריות בטבע"</div>
+                    <p>בטבע ישנן תופעות רבות שחוזרות על עצמן בריטמוס קבוע: יום ולילה, עונות השנה, ופעימות הלב שלכם.</p>
+                    <div class="question-box">
+                        <label>מה קורה לקצב הפעימות כשאתם רצים?</label><br>
+                        <input type="text" id="q3_1" style="width:70%;">
+                        <button class="check-btn" onclick="checkAnswer('q3_1', 'מהיר', 'fb3_1')">בדוק תשובה</button>
+                        <span id="fb3_1" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-math">
+                    <div class="st-title">🔴 תחנה 2: מעבדת מתמטיקה - "סופרים בדילוגים"</div>
+                    <p>המחשב מציג סדרה: 2, 4, 6, 8, ___ (מוסיף 2 בכל פעם, 5 פעמים).</p>
+                    <div class="question-box">
+                        <label>מה המכפלה שקיבלנו? 5 × 2 = ______</label><br>
+                        <input type="number" id="q3_2" style="width:80px;">
+                        <button class="check-btn" onclick="checkNum('q3_2', 10, 'fb3_2')">בדוק תשובה</button>
+                        <span id="fb3_2" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-code">
+                    <div class="st-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית - "לולאות יעילות" (MakeCode)</div>
+                    <div class="curriculum-topic">📌 נושא בתכנית השנתית בתכנות: לולאות ספורות (Repeat Loop) ויעילות אלגוריתמית.</div>
+                    
+                    <div class="did-you-know">
+                        💡 <strong>הידעת?</strong> מתכנתי מחשבים מעריכים קוד קצר ויעיל! אם תרצו שהנורה תהבהב 10 פעמים, לא תכתבו 20 שורות קוד של "הדלק" ו"כבה", אלא שורה אחת של לולאה שאומרת למחשב: "חזור 10 פעמים".
+                    </div>
+
+                    <p><strong>המשימה הראשית - מד דופק מהבהב:</strong></p>
+                    <div class="makecode-block">
+                        <span class="b-in">on button [A] pressed</span><br>
+                        └─ <span class="b-lp">repeat [5] times</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;├─ <span class="b-ba">show icon [Heart]</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;├─ <span class="b-ba">pause (ms) [200]</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;├─ <span class="b-ba">clear screen</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└─ <span class="b-ba">pause (ms) [200]</span>
+                    </div>
+
+                    <div class="solution-box">
+                        ⭐ <strong>אתגר העשרה לקבוצות שסיימו (משימת אקסטרה):</strong><br>
+                        צרו "מונה ספירה לאחור" מ-5 עד 0 בעזרת לולאה שמשנה משתנה בכל סיבוב ומציגה אותו על המסך!<br><br>
+                        🔑 <strong>פתרון לאתגר ההעשרה:</strong><br>
+                        קובעים משתנה <code>[מספר]</code> ל-5. בתוך לולאת <code>[חזור 5 פעמים]</code>: <code>[הראה מספר (מספר)]</code> ➔ <code>[השהה 500ms]</code> ➔ <code>[שנה מספר על ידי -1]</code>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- LESSON 4 -->
+            <div id="p4" class="lesson-page">
+                <div class="lesson-goal">
+                    🎯 <strong>מטרת השיעור:</strong> זיהוי מוליכות חומרים בעזרת תכנות הפינים (External Pins) של המיקרוביט וסגירת מעגל חשמלי.
+                </div>
+                <h2>⚡ שיעור 4: מעגלים חשמליים ומוליכות (אלקטרוניקה, פינים ומגע)</h2>
+
+                <div class="station st-science">
+                    <div class="st-title">🟢 תחנה 1: מעבדת מדעים - "מוליך או מבודד?"</div>
+                    <p>חומרים המאפשרים לזרם לעבור נקראים מוליכים (מתכות, מים). חומרים שחוסמים זרם נקראים מבודדים (פלסטיק, עץ).</p>
+                    <div class="question-box">
+                        <label>אם נחבר תפוח אדמה או מלפפון חמוץ למעגל, האם הוא יוליך חשמל?</label><br>
+                        <select id="q4_1">
+                            <option value="">בחר...</option>
+                            <option value="yes">כן (מוליך)</option>
+                            <option value="no">לא (מבודד)</option>
+                        </select>
+                        <button class="check-btn" onclick="checkSelect('q4_1', 'yes', 'fb4_1')">בדוק תשובה</button>
+                        <span id="fb4_1" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-math">
+                    <div class="st-title">🔴 תחנה 2: מעבדת מתמטיקה - "השפה הבינארית של המחשב"</div>
+                    <p>1 = דלוק / מעגל סגור | 0 = כבוי / מעגל פתוח</p>
+                    <div class="question-box">
+                        <label>מגע באטב נייר ממתכת ➔ מצב:</label>
+                        <input type="number" id="q4_2" style="width:50px;"> (1 או 0)<br>
+                        <label>מגע בסרגל פלסטיק ➔ מצב:</label>
+                        <input type="number" id="q4_3" style="width:50px;"> (1 או 0)<br>
+                        <button class="check-btn" onclick="checkBinary('q4_2', 'q4_3', 'fb4_2')">בדוק תשובה</button>
+                        <span id="fb4_2" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-code">
+                    <div class="st-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית - "בואו נסגור מעגל!" (MakeCode)</div>
+                    <div class="curriculum-topic">📌 נושא בתכנית השנתית בתכנות: קלט מפינים חיצוניים (External Pins) וסגירת מעגל.</div>
+                    
+                    <div class="did-you-know">
+                        💡 <strong>הידעת?</strong> הפסים המוזהבים בתחתית המיקרוביט נקראים פינים (P0, P1, P2). כשתופסים ביד אחת את פין GND (אדמה) ובשנייה נוגעים בפין P0, גוף האדם סוגר מעגל חשמלי זעיר ובטוח לחלוטין!
+                    </div>
+
+                    <p><strong>המשימה הראשית - גלאי מוליכות:</strong></p>
+                    <div class="makecode-block">
+                        <span class="b-in">on pin [P0] pressed</span><br>
+                        ├─ <span class="b-ba">show icon [Checkmark / Lightning]</span><br>
+                        ├─ <span class="b-mu">play tone [High C]</span><br>
+                        ├─ <span class="b-ba">pause (ms) [500]</span><br>
+                        └─ <span class="b-ba">clear screen</span>
+                    </div>
+
+                    <div class="solution-box">
+                        ⭐ <strong>אתגר העשרה לקבוצות שסיימו (משימת אקסטרה):</strong><br>
+                        חברו צביטות תנין (קרוקודילים) למיקרוביט ובדקו חומרים בכיתה (סרגל, מפתחות, פירות, נייר). רשמו איזה חומר הוא מוליך ואיזה מבודד!
+                    </div>
+                </div>
+            </div>
+
+            <!-- LESSON 5 -->
+            <div id="p5" class="lesson-page">
+                <div class="lesson-goal">
+                    🎯 <strong>מטרת השיעור:</strong> הגדרת ערוץ תקשורת אלחוטית (Radio Group) ושליחת מסרים בין זוגות תלמידים.
+                </div>
+                <h2>📻 שיעור 5: תקשורת אלחוטית בגלים (רדיו, שידור וקליטה)</h2>
+
+                <div class="station st-science">
+                    <div class="st-title">🟢 תחנה 1: מעבדת מדעים - "איך הודעות עפות באוויר?"</div>
+                    <p>גלי רדיו הם גלים אלקטרומגנטיים שנעים באוויר במהירות האור.</p>
+                    <div class="question-box">
+                        <label>מה קורה כששני אנשים מדברים באותו הזמן באותו התדר?</label><br>
+                        <input type="text" id="q5_1" style="width:70%;">
+                        <button class="check-btn" onclick="checkAnswer('q5_1', 'הפרעה', 'fb5_1')">בדוק תשובה</button>
+                        <span id="fb5_1" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-math">
+                    <div class="st-title">🔴 תחנה 2: מעבדת מתמטיקה - "מספר קבוצה (Group ID)"</div>
+                    <p>מיקרוביט א' בקבוצה 7, מיקרוביט ב' בקבוצה 12.</p>
+                    <div class="question-box">
+                        <label>האם הם יוכלו לתקשר?</label>
+                        <select id="q5_2">
+                            <option value="">בחר...</option>
+                            <option value="no">לא</option>
+                            <option value="yes">כן</option>
+                        </select><br>
+                        <label>לאיזה מספר קבוצה נצטרך לשנות את מיקרוביט ב'?</label>
+                        <input type="number" id="q5_3" style="width:60px;"><br>
+                        <button class="check-btn" onclick="checkRadioGroup('q5_2', 'q5_3', 'fb5_2')">בדוק תשובה</button>
+                        <span id="fb5_2" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-code">
+                    <div class="st-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית - "מכשיר קשר דיגיטלי" (MakeCode)</div>
+                    <div class="curriculum-topic">📌 נושא בתכנית השנתית בתכנות: תקשורת רדיו אלחוטית, שידור ואירוע קליטה (Radio Receive).</div>
+                    
+                    <div class="did-you-know">
+                        💡 <strong>הידעת?</strong> תקשורת רדיו במיקרוביט יכולה לשלוח מספרים, טקסטים ואפילו נתוני חיישנים! זוהי הבסיס לטכנולוגיית IoT (אינטרנט של הדברים) שבה מכשירים בבית החכם מדברים זה עם זה.
+                    </div>
+
+                    <p><strong>המשימה הראשית - שולחים אימוג'י באוויר:</strong></p>
+                    <div class="makecode-block">
+                        <span class="b-ba">on start</span> ➔ <span class="b-rd">radio set group [7]</span><br><br>
+                        <span class="b-in">on button [A] pressed</span> ➔ <span class="b-rd">radio send number [1]</span><br><br>
+                        <span class="b-rd">on radio received [receivedNumber]</span><br>
+                        └─ <span class="b-lo">if <[receivedNumber] = 1> then</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└─ <span class="b-ba">show icon [Happy Smiley]</span>
+                    </div>
+
+                    <div class="solution-box">
+                        ⭐ <strong>אתגר העשרה לקבוצות שסיימו (משימת אקסטרה):</strong><br>
+                        תכנתו את כפתור B כך שישלח את המספר 2, וכאשר המיקרוביט השני מקבל את המספר 2, הוא ישמיע צליל אזעקה קצר!<br><br>
+                        🔑 <strong>פתרון לאתגר ההעשרה:</strong><br>
+                        מוסיפים תנאי <code>else if [receivedNumber = 2]</code> ➔ <code>[נגן צליל בזרם קולי]</code>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- LESSON 6 -->
+            <div id="p6" class="lesson-page">
+                <div class="lesson-goal">
+                    🎯 <strong>מטרת השיעור:</strong> יצירת אלגוריתם הממיין נתוני סביבה בזמן אמת (Classification) ומגיב באופן אוטונומי.
+                </div>
+                <h2>🤖 שיעור 6: איסוף נתונים ובינה מלאכותית (AI) (סיווג וזיהוי תבניות)</h2>
+
+                <div class="station st-science">
+                    <div class="st-title">🟢 תחנה 1: מעבדת מדעים - "איך מחשב לומד לזהות?"</div>
+                    <p>כאשר מחשב אוסף נתונים ומקבל החלטה בעצמו לפי תנאים מורכבים, זוהי התחלה של בינה מלאכותית (AI)!</p>
+                    <div class="question-box">
+                        <label>איך מכונית אוטונומית יודעת מתי לעצור?</label><br>
+                        <input type="text" id="q6_1" style="width:70%;">
+                        <button class="check-btn" onclick="checkAnswer('q6_1', 'חיישן', 'fb6_1')">בדוק תשובה</button>
+                        <span id="fb6_1" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-math">
+                    <div class="st-title">🔴 תחנה 2: מעבדת מתמטיקה - "קובעים ערך סף (Threshold)"</div>
+                    <p>ערך סף = 100. קטן מ-100 ➔ לילה. גדול/שווה ל-100 ➔ יום.</p>
+                    <div class="question-box">
+                        <label>אם החיישן מראה 45 ➔ מצב:</label>
+                        <select id="q6_2"><option value="">בחר...</option><option value="night">לילה</option><option value="day">יום</option></select><br>
+                        <label>אם החיישן מראה 180 ➔ מצב:</label>
+                        <select id="q6_3"><option value="">בחר...</option><option value="night">לילה</option><option value="day">יום</option></select><br>
+                        <button class="check-btn" onclick="checkThreshold('q6_2', 'q6_3', 'fb6_2')">בדוק תשובה</button>
+                        <span id="fb6_2" class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="station st-code">
+                    <div class="st-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית - "הסייען החכם" (MakeCode)</div>
+                    <div class="curriculum-topic">📌 נושא בתכנית השנתית בתכנות: עיבוד נתונים בזמן אמת, סיווג (Classification) וקבלת החלטות חכמה.</div>
+                    
+                    <div class="did-you-know">
+                        💡 <strong>הידעת?</strong> מערכות AI מתקדמות משתמשות באלפי ערכי סף כדי לסווג מידע. המיקרוביט שלנו יכול לפעול כמו סייען חכם שמנטר את הסביבה ומקבל החלטות אוטומטיות!
+                    </div>
+
+                    <p><strong>המשימה הראשית - תאורת רחוב אוטומטית וחכמה:</strong></p>
+                    <div class="makecode-block">
+                        <span class="b-ba">forever</span><br>
+                        ├─ <span class="b-va">set [lightLevel] to [input: light level]</span><br>
+                        └─ <span class="b-lo">if <[lightLevel] < 50> then</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;├─ <span class="b-ba">show leds (הדלק את כל המסך - תאורת לילה!)</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└─ <span class="b-lo">else: clear screen</span>
+                    </div>
+
+                    <div class="solution-box">
+                        ⭐ <strong>אתגר העשרה לקבוצות שסיימו (משימת אקסטרה):</strong><br>
+                        שלבו שני חיישנים יחד! התאורה תידלק רק אם חשוך (רמת אור < 50) ונוסף על כך יש תנועה (ניעור/תזוזה)!<br><br>
+                        🔑 <strong>פתרון לאתגר ההעשרה:</strong><br>
+                        משתמשים בבלוק הלוגי <code>[וגם (AND)]</code>: <code>[אם <רמת אור < 50> וגם <מנח = ניעור>]</code> אז הדלק נורות.
+                    </div>
+                </div>
+            </div>
+
+            <!-- LESSON 7 -->
+            <div id="p7" class="lesson-page">
+                <div class="lesson-goal">
+                    🎯 <strong>מטרת השיעור:</strong> תכנון ובניית מודל אוטונומי המנטר סביבה ומדווח ברדיו למיקרוביט מרכזי (פרויקט סיכום אינטגרטיבי).
+                </div>
+                <h2>🏆 שיעור 7: פרויקט סיום – מערכת אוטונומית לעיר החכמה!</h2>
+
+                <div class="station st-code">
+                    <div class="st-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית - "תחנת הניטור העירונית"</div>
+                    <div class="curriculum-topic">📌 נושא בתכנית השנתית בתכנות: פרויקט אינטגרטיבי, שילוב חיישנים, תקשורת רדיו, תנאים מורכבים ודיבוג (Debugging).</div>
+                    
+                    <div class="did-you-know">
+                        💡 <strong>הידעת?</strong> ערים חכמות ברחבי העולם משתמשות ברשת חיישנים אלחוטית שמנטרת זיהום אוויר, חום, רעש ותנועת כלי רכב, ומשדרת את המידע למוקד עירוני מרכזי בזמן אמת!
+                    </div>
+
+                    <p><strong>מפרט המשימה המסכמת (בחרו אחד מהתפקידים):</strong></p>
+                    <ul>
+                        <li><strong>יחידה 1: תחנת השטח (חיישן ומשדר):</strong> קוראת את הטמפרטורה. אם הטמפרטורה > 30°C משדרת קוד חירום 99 ברדיו. בלחיצה על כפתור A משדרת את הערך הרגיל.</li>
+                        <li><strong>יחידה 2: מוקד השליטה (קולט ומציג):</strong> מוגדרת על אותה קבוצת רדיו. בקבלת קוד חירום 99 מפעילה אזעקה קולית ומציגה אזהרה.</li>
+                    </ul>
+
+                    <div style="background:#cbd5e1; padding:10px; text-align:center; font-weight:bold; border-radius:6px; margin:10px 0;">
+                        [תחנת שטח - חיישן] &nbsp;---(גלי רדיו)--->&nbsp; [מוקד שליטה - רמקול ומסך]
+                    </div>
+
+                    <div class="makecode-block">
+                        🐛 <strong>שלב הדיבוג (Debugging):</strong><br>
+                        1. האם שני המכשירים מוגדרים על אותה קבוצת רדיו?<br>
+                        2. האם התנאים מוגדרים עם המספרים הנכונים?
+                    </div>
+
+                    <div class="solution-box">
+                        ⭐ <strong>אתגר העשרה לקבוצות שסיימו (משימת אקסטרה):</strong><br>
+                        הוסיפו לתחנת השטח בלוק בלולאה שמשמיע צליל אזהרה מקומי במידה והתרחשה תזוזה או ניעור לא צפוי (חיישן רעידות אדמה עירוני!).
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SIMULATOR -->
+        <div class="simulator">
+            <h3>סימולטור Micro:bit v2</h3>
+            <div class="board">
+                <button class="btn-mb btn-a" onclick="pressBtn('A')">A</button>
+                <button class="btn-mb btn-b" onclick="pressBtn('B')">B</button>
+                <div class="led-matrix" id="grid"></div>
+                <div class="pins">
+                    <span class="pin" onclick="pressPin('P0')">P0</span>
+                    <span class="pin">P1</span>
+                    <span class="pin">P2</span>
+                    <span class="pin">3V</span>
+                    <span class="pin">GND</span>
+                </div>
+            </div>
+
+            <button class="action-btn" onclick="pressBtn('AB')">לחיצה על A+B</button>
+            <button class="action-btn" style="background:#059669;" onclick="triggerShake()">ניעור / תזוזה (Shake) 📳</button>
+
+            <div class="sim-controls">
+                <label>זווית מצפן: <span id="lblComp">0</span>°</label>
+                <input type="range" id="rngComp" min="0" max="360" value="0" oninput="runSim()">
+
+                <label>רמת אור: <span id="lblLight">128</span></label>
+                <input type="range" id="rngLight" min="0" max="255" value="128" oninput="runSim()">
+
+                <label>טמפרטורה: <span id="lblTemp">25</span>°C</label>
+                <input type="range" id="rngTemp" min="0" max="50" value="25" oninput="runSim()">
+            </div>
+
+            <div class="status-bar" id="status">🔊 רמקול: מוכן</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let activeTab = 1;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    // בניית מטריצת הלדים (5x5)
+    const grid = document.getElementById('grid');
+    for (let i = 0; i < 25; i++) {
+        let d = document.createElement('div');
+        d.className = 'led';
+        d.id = 'led-' + i;
+        grid.appendChild(d);
+    }
+
+    function clearGrid() {
+        for (let i = 0; i < 25; i++) document.getElementById('led-' + i).classList.remove('on');
+    }
+
+    function draw(arr) {
+        clearGrid();
+        arr.forEach(i => document.getElementById('led-' + i)?.classList.add('on'));
+    }
+
+    function playTone(freq, dur = 300) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        let osc = audioCtx.createOscillator();
+        let g = audioCtx.createGain();
+        osc.frequency.value = freq;
+        g.gain.value = 0.1;
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (dur / 1000));
+    }
+
+    function showTab(n) {
+        activeTab = n;
+        document.querySelectorAll('.lesson-page').forEach((el, i) => el.classList.toggle('active', i + 1 === n));
+        document.querySelectorAll('.tab-btn').forEach((el, i) => el.classList.toggle('active', i + 1 === n));
+        clearGrid();
+        runSim();
+    }
+
+    function pressBtn(b) {
+        let st = document.getElementById('status');
+        if (activeTab === 1) {
+            if (b === 'A') { playTone(262); st.innerText = "🔊 Middle C (262 Hz)"; draw([12]); }
+            if (b === 'B') { playTone(523); st.innerText = "🔊 תדר 523 Hz"; draw([7, 11, 12, 13, 17]); }
+            if (b === 'AB') {
+                st.innerText = "🔊 סולם עולה!";
+                [262, 294, 330, 349, 392].forEach((f, idx) => setTimeout(() => playTone(f, 200), idx * 250));
+                draw([1, 3, 5, 6, 7, 8, 9, 11, 12, 13, 17, 18, 22]);
+            }
+        } else if (activeTab === 3 && b === 'A') {
+            let i = 0;
+            let t = setInterval(() => {
+                if (i % 2 === 0) { draw([1, 3, 5, 6, 7, 8, 9, 11, 12, 13, 17, 18, 22]); playTone(600, 100); }
+                else clearGrid();
+                if (++i >= 10) clearInterval(t);
+            }, 200);
+        } else if (activeTab === 5 && b === 'A') {
+            st.innerText = "📻 משדר קוד 1...";
+            setTimeout(() => { draw([1, 3, 11, 13, 17, 18, 19]); playTone(800, 200); st.innerText = "📻 התקבל 1: סמיילי!"; }, 400);
+        }
+    }
+
+    function pressPin(p) {
+        if (activeTab === 4 && p === 'P0') {
+            draw([4, 8, 12, 16, 18, 20]);
+            playTone(1047, 400);
+            document.getElementById('status').innerText = "⚡ מעגל סגור ב-P0!";
+        }
+    }
+
+    function triggerShake() {
+        playTone(180, 300);
+        document.getElementById('status').innerText = "📳 זיהוי ניעור!";
+    }
+
+    function runSim() {
+        let c = document.getElementById('rngComp').value;
+        let l = document.getElementById('rngLight').value;
+        let t = document.getElementById('rngTemp').value;
+
+        document.getElementById('lblComp').innerText = c;
+        document.getElementById('lblLight').innerText = l;
+        document.getElementById('lblTemp').innerText = t;
+
+        let st = document.getElementById('status');
+
+        if (activeTab === 2) {
+            if (c < 45 || c > 315) draw([0, 4, 5, 6, 8, 9, 10, 12, 14, 15, 18, 19, 20, 24]);
+            else draw([0, 4, 6, 8, 12, 16, 18, 20, 24]);
+        } else if (activeTab === 6) {
+            if (l < 50) { draw(Array.from({length: 25}, (_, i) => i)); st.innerText = "🌙 תאורת לילה פועלת"; }
+            else { clearGrid(); st.innerText = "☀️ תאורה כבויה"; }
+        } else if (activeTab === 7) {
+            if (t > 30) { draw([1, 3, 5, 6, 7, 8, 9, 11, 12, 13, 17, 18, 22]); playTone(900, 300); st.innerText = "🚨 אזהרה! טמפרטורה > 30°C"; }
+            else { clearGrid(); st.innerText = "✅ טמפרטורה תקינה"; }
+        }
+    }
+
+    // פונקציות בדיקת תשובות
+    function checkAnswer(id, keyword, fbId) {
+        let val = document.getElementById(id).value;
+        let fb = document.getElementById(fbId);
+        if (val.includes(keyword)) { fb.innerText = "✓ נכון מאוד!"; fb.style.color = "green"; }
+        else { fb.innerText = "✗ נסה שוב..."; fb.style.color = "red"; }
+    }
+
+    function checkNum(id, target, fbId) {
+        let val = parseInt(document.getElementById(id).value);
+        let fb = document.getElementById(fbId);
+        if (val === target) { fb.innerText = "✓ תשובה נכונה!"; fb.style.color = "green"; }
+        else { fb.innerText = "✗ תשובה שגויה"; fb.style.color = "red"; }
+    }
+
+    function checkSelect(id, target, fbId) {
+        let val = document.getElementById(id).value;
+        let fb = document.getElementById(fbId);
+        if (val === target) { fb.innerText = "✓ מדויק!"; fb.style.color = "green"; }
+        else { fb.innerText = "✗ נסה שוב"; fb.style.color = "red"; }
+    }
+
+    function checkBinary(id1, id2, fbId) {
+        let v1 = parseInt(document.getElementById(id1).value);
+        let v2 = parseInt(document.getElementById(id2).value);
+        let fb = document.getElementById(fbId);
+        if (v1 === 1 && v2 === 0) { fb.innerText = "✓ מעולה! מתכת=1, פלסטיק=0"; fb.style.color = "green"; }
+        else { fb.innerText = "✗ לא מדויק, זכור: מוליך=1, מבודד=0"; fb.style.color = "red"; }
+    }
+
+    function checkRadioGroup(idSel, idNum, fbId) {
+        let sel = document.getElementById(idSel).value;
+        let num = parseInt(document.getElementById(idNum).value);
+        let fb = document.getElementById(fbId);
+        if (sel === 'no' && num === 7) { fb.innerText = "✓ נכון! חייבים להיות באותה קבוצה (7)"; fb.style.color = "green"; }
+        else { fb.innerText = "✗ נסה שוב"; fb.style.color = "red"; }
+    }
+
+    function checkThreshold(id1, id2, fbId) {
+        let v1 = document.getElementById(id1).value;
+        let v2 = document.getElementById(id2).value;
+        let fb = document.getElementById(fbId);
+        if (v1 === 'night' && v2 === 'day') { fb.innerText = "✓ תשובה נכונה!"; fb.style.color = "green"; }
+        else { fb.innerText = "✗ נסה שוב"; fb.style.color = "red"; }
+    }
+</script>
+
+</body>
+</html>

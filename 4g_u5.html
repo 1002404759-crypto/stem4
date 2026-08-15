@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מעבדת הבינה המלאכותית ו-Scratch - כיתה ד'</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #06b6d4;
+            --science: #16a34a;
+            --math: #dc2626;
+            --code: #ea580c;
+            --enrichment: #d97706;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f9ff;
+            margin: 0;
+            padding: 20px;
+            color: #0f172a;
+            direction: rtl;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 3px solid var(--primary);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        header h1 { margin: 0; color: #1e1b4b; font-size: 1.8rem; }
+        header p { margin-top: 5px; color: #475569; font-weight: 500; }
+
+        /* סרגל לשוניות */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border: none;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+
+        .lesson-page { display: none; }
+        .lesson-page.active { display: block; }
+
+        .lesson-header {
+            background: #e0e7ff;
+            border-right: 6px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-goal-box {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #78350f;
+        }
+
+        /* תיבות תוכן */
+        .section-box {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-right: 6px solid #cbd5e1;
+        }
+
+        .st-science { border-color: var(--science); }
+        .st-math { border-color: var(--math); }
+        .st-code { border-color: var(--code); }
+        .st-did-you-know { border-color: var(--secondary); background: #ecfeff; }
+        .st-enrichment { border-color: var(--enrichment); background: #fffbe3; }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .experiment-card {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .step-list {
+            margin: 10px 0;
+            padding-right: 20px;
+            line-height: 1.6;
+        }
+
+        .step-list li { margin-bottom: 8px; }
+
+        /* שאלות ותשובות */
+        .question-box {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-top: 10px;
+        }
+
+        input[type="text"], input[type="number"] {
+            padding: 8px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .btn-check {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        details {
+            margin-top: 10px;
+            background: #ffffff;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #b45309;
+        }
+
+        .solution-content {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #f59e0b;
+            color: #1e293b;
+        }
+
+        /* תצוגת קוד Scratch */
+        .scratch-code-container {
+            background: #282c34;
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Consolas', monospace;
+            direction: ltr;
+            text-align: left;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .b-event { background: #ffbf00; color: black; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .b-control { background: #ffab19; color: black; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .b-looks { background: #9966ff; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .b-sensing { background: #4cbfd6; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .b-tts { background: #0fbd8c; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+
+        /* סימולטור צדי */
+        .sim-card {
+            background: #1e1b4b;
+            color: white;
+            border-radius: 14px;
+            padding: 18px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            text-align: center;
+        }
+
+        .stage-box {
+            width: 100%;
+            height: 180px;
+            background: #ffffff;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sprite { font-size: 50px; transition: all 0.3s ease; }
+        .speech-bubble {
+            background: #e2e8f0;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            position: absolute;
+            top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .sim-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--code);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .feedback-msg { font-weight: bold; margin-right: 10px; }
+        .correct { color: #16a34a; }
+        .incorrect { color: #dc2626; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>🤖 מעבדת הבינה המלאכותית ו-Scratch - כיתה ד'</h1>
+        <p>מעבדת חקר ואימון AI למדענים ומתכנתים צעירים</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab(1)">👁️ שיעור 1</button>
+        <button class="tab-btn" onclick="switchTab(2)">🤖 שיעור 2</button>
+        <button class="tab-btn" onclick="switchTab(3)">🗣️ שיעור 3</button>
+        <button class="tab-btn" onclick="switchTab(4)">🎨 שיעור 4</button>
+        <button class="tab-btn" onclick="switchTab(5)">🔊 שיעור 5</button>
+        <button class="tab-btn" onclick="switchTab(6)">🎤 שיעור 6</button>
+        <button class="tab-btn" onclick="switchTab(7)">🏆 שיעור 7</button>
+    </div>
+
+    <div class="grid-layout">
+        <div id="lessons-container">
+
+            <!-- שיעור 1 -->
+            <div id="lesson1" class="lesson-page active">
+                <div class="lesson-header">
+                    <h2>👁️ שיעור 1: ללמד מחשב לראות (Machine Learning Basics)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> הבנת ההבדל בין תכנות רגיל ללמידת מכונה, ואימון מודל AI ראשון ב-Teachable Machine.
+                </div>
+
+                <div class="section-box st-did-you-know">
+                    <div class="section-title">💡 הידעת?</div>
+                    <p>כשאנחנו מאמנים AI, המחשב מחפש תבניות חוזרות בתמונות. הוא לא "מבין" מה זה כיסא, אלא מזהה צורות, קווים וצבעים!</p>
+                </div>
+
+                <!-- מדעים: ניסוי חקר -->
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 תחנה 1: מעבדת מדעים - ניסוי חקר: "איך המוח מזהה חפצים?"</div>
+                    <div class="experiment-card">
+                        <strong>🔬 ניסוי החקר שלך:</strong>
+                        <ol class="step-list">
+                            <li>בחר/י חפץ בחדר (למשל: כיסא).</li>
+                            <li>עצום/י עיניים ובקש/י מחבר/ה לסובב את הכיסא או לכסות חלק ממנו במעיל.</li>
+                            <li>פתוח/י עיניים: האם עדיין זיהית שזה כיסא? רשום/י מאפיין אחד שזיהית מיד:</li>
+                        </ol>
+                        <div class="question-box">
+                            <input type="text" id="q1_1" placeholder="משענת / רגליים / מושב">
+                            <button class="btn-check" onclick="checkText('q1_1', ['משענת', 'רגליים', 'מושב', 'צורת כיסא'], 'fb1_1')">בדוק תשובה</button>
+                            <span id="fb1_1" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- מתמטיקה: ניסוי איסוף נתונים -->
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 תחנה 2: מעבדת מתמטיקה - ניסוי ניטור הנתונים: "איזון דוגמאות"</div>
+                    <div class="experiment-card">
+                        <strong>📊 ניסוי מדידה:</strong>
+                        <p>מאמן AI צילם 40 תמונות של פנים שמחות ורק 10 תמונות של פנים עצובות. ה-AI מתבלבל כי הנתונים לא מאוזנים!</p>
+                        <p>חשב/י כמה תמונות עצובות נוספות יש לצלם כדי להגיע לאיזון מושלם של 50/50? ($40 - 10$)</p>
+                        <div class="question-box">
+                            <input type="number" id="q1_2" placeholder="מספר תמונות חסר">
+                            <button class="btn-check" onclick="checkNum('q1_2', 30, 'fb1_2')">בדוק</button>
+                            <span id="fb1_2" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- קוד: הדרכה מפורטת step-by-step -->
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 תחנה 3: מעבדת קוד - אימון מודל ראשון ב-Teachable Machine</div>
+                    <p><strong>צעדי העבודה המדויקים (שלב אחר שלב):</strong></p>
+                    <ol class="step-list">
+                        <li>פתחו דפדפן וכנסו לאתר: <code>teachablemachine.withgoogle.com</code></li>
+                        <li>לחצו על הכפתור הכחול: <strong>Get Started</strong>.</li>
+                        <li>במסך שנפתח, לחצו על <strong>Image Project</strong> ואז בחרו ב-<strong>Standard image model</strong>.</li>
+                        <li>שנו את השם של <code>Class 1</code> ל-<strong>יד פתוחה</strong> (לחצו על האייקון של העיפרון ליד השם).</li>
+                        <li>לחצו על כפתור <strong>Webcam</strong>, ואז לחצו לחיצה ארוכה על <strong>Hold to Record</strong> כדי לצלם 30 תמונות של היד שלכם פתוחה (הזיזו מעט את היד בזוויות שונות!).</li>
+                        <li>שנו את השם של <code>Class 2</code> ל-<strong>אגרוף</strong>.</li>
+                        <li>לחצו על <strong>Webcam</strong> וצלמו 30 תמונות של אגרוף קפוץ.</li>
+                        <li>לחצו על הכפתור הסגול הגדול: <strong>Train Model</strong>. <em>שימו לב: אין לסגור את הלשונית בזמן האימון!</em></li>
+                        <li>לאחר הסיום, בדקו בחלונית <strong>Preview</strong> בצד ימין: האם המחשב מזהה את היד שלכם בצורה מדויקת?</li>
+                    </ol>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p>הוסף/י מחלקה שלישית במודל בשם "סימן שלום" (V עם האצבעות) ואמן/י את המודל מחדש!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            1. לחץ/י על <strong>Add a class</strong> בתחתית המסך.<br>
+                            2. שנה/י את השם ל-<strong>שלום</strong>.<br>
+                            3. צלם/י 30 תמונות של אצבעות בצורת V ולחץ/י <strong>Train Model</strong>.
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 2 -->
+            <div id="lesson2" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🤖 שיעור 2: חיבור הבינה המלאכותית ל-Scratch</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> יצוא מודל ה-AI ל-Scratch ויצירת דמות שמגיבה לתנועות היד.
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 תחנה 1: מעבדת מדעים - ניסוי חקר: "אשליה אופטית ל-AI"</div>
+                    <div class="experiment-card">
+                        <p><strong>🔬 ניסוי:</strong> אם אימנת את המודל לזהות תפוח ירוק רק על רקע קיר לבן, ואז תציג תפוח ירוק על דשא ירוק – מה יקרה לדעתך?</p>
+                        <div class="question-box">
+                            <input type="text" id="q2_1" placeholder="המחשב יתבלבל / לא יזהה">
+                            <button class="btn-check" onclick="checkText('q2_1', ['יתבלבל', 'לא יזהה', 'בלבול', 'יטעה'], 'fb2_1')">בדוק תשובה</button>
+                            <span id="fb2_1" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 תחנה 2: מעבדת מתמטיקה - ניסוי מדויק: "אחוזי ביטחון"</div>
+                    <div class="experiment-card">
+                        <p>המחשב מדווח שהוא מזהה אגרוף בביטחון של 85%. בכמה אחוזים הוא עדיין מסתפק/לא בטוח? ($100 - 85$)</p>
+                        <div class="question-box">
+                            <input type="number" id="q2_2" placeholder="%">
+                            <button class="btn-check" onclick="checkNum('q2_2', 15, 'fb2_2')">בדוק</button>
+                            <span id="fb2_2" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- קוד: הדרכה מפורטת לייצוא וחיבור ל-Scratch -->
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 תחנה 3: מעבדת קוד - חיבור המודל ל-Scratch</div>
+                    <p><strong>צעדי העבודה המדויקים:</strong></p>
+                    <ol class="step-list">
+                        <li>באתר <strong>Teachable Machine</strong>, לחצו על הכפתור <strong>Export Model</strong> בחלונית התצוגה.</li>
+                        <li>בחלון שנפתח, בלשונית <code>Tensorflow.js</code>, לחצו על הכפתור הכחול <strong>Upload (shareable link)</strong>.</li>
+                        <li>המתינו כמה שניות עד שייווצר קישור, ולחצו על <strong>Copy</strong> ליד הקישור שנבנה.</li>
+                        <li>פתחו את סביבת <strong>Scratch עם הרחבת AI</strong>.</li>
+                        <li>לחצו על אייקון ההרחבות (למטה מימין) ובחרו ב-<strong>Teachable Machine</strong>.</li>
+                        <li>הדביקו את הקישור שהעתקתם בבלוק המיוחד של הקישור.</li>
+                        <li>בנו את לבני הקוד הבאות בחלון התכנות:</li>
+                    </ol>
+                    <div class="scratch-code-container">
+                        <span class="b-event">when green flag clicked</span><br>
+                        <span class="b-control">forever</span><br>
+                        │  <span class="b-control">if</span> <<span class="b-sensing">AI model detects [אגרוף]</span>> <span class="b-control">then</span><br>
+                        │  │  <span class="b-looks">switch costume to [flying-cat]</span><br>
+                        │  <span class="b-control">else if</span> <<span class="b-sensing">AI model detects [יד פתוחה]</span>> <span class="b-control">then</span><br>
+                        │  │  <span class="b-looks">switch costume to [normal-cat]</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p>גרום/י לחתול לומר "שלום חבר!" למשך 2 שניות כשיש זיהוי של סימן שלום.</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            הוסף/י תנאי נוסף בלולאה:<br>
+                            <code>else if < AI model detects [שלום] > then say [שלום חבר!] for 2 seconds</code>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 3 -->
+            <div id="lesson3" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🗣️ שיעור 3: הוראות מדויקות וחיבור מילים (Prompts & Text)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> הבנת האופן שבו מחשב מבין טקסט (NLP), כתיבת הנחיות מדויקות, וחיבור מילים ב-Scratch.
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 תחנה 1: מעבדת מדעים - ניסוי חקר: "הפרומפט המנצח"</div>
+                    <div class="experiment-card">
+                        <p>אחד התלמידים ביקש מ-AI: "תכתוב סיפור על ילד." תלמיד אחר ביקש: "תכתוב סיפור קצר ומצחיק על ילד בכיתה ד' שמוצא רובוט מדבר."</p>
+                        <p>איזה פרומפט ייתן תוצאה טובה ומדויקת יותר? (א' / ב')</p>
+                        <div class="question-box">
+                            <input type="text" id="q3_1" placeholder="א / ב">
+                            <button class="btn-check" onclick="checkText('q3_1', ['ב', 'אפשרות ב'], 'fb3_1')">בדוק</button>
+                            <span id="fb3_1" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 תחנה 2: מעבדת מתמטיקה - ניסוי ספירת תווים</div>
+                    <div class="experiment-card">
+                        <p>המחשב מחבר שתי מחרוזות: "שלום " (5 תווים כולל רווח) + "חבר" (4 תווים). כמה תווים יופיעו על המסך? ($5 + 4$)</p>
+                        <div class="question-box">
+                            <input type="number" id="q3_2" placeholder="תווים">
+                            <button class="btn-check" onclick="checkNum('q3_2', 9, 'fb3_2')">בדוק</button>
+                            <span id="fb3_2" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 תחנה 3: מעבדת קוד - יצירת דיאלוג דינמי ב-Scratch</div>
+                    <p><strong>צעדי העבודה:</strong></p>
+                    <ol class="step-list">
+                        <li>פתחו את Scratch וצירו דמות של חתול/רובוט.</li>
+                        <li>מפלטת <strong>חיישנים (Sensing)</strong>, קחו את הבלוק <code>שאל [מה השם שלך?] והמתן</code>.</li>
+                        <li>מפלטת <strong>מפעילים (Operators)</strong>, קחו את הבלוק <code>חבר [ ] [ ]</code> (Join).</li>
+                        <li>הרכיבו את הקוד הבא:</li>
+                    </ol>
+                    <div class="scratch-code-container">
+                        <span class="b-event">when green flag clicked</span><br>
+                        <span class="b-sensing">ask [מה השם שלך?] and wait</span><br>
+                        <span class="b-looks">say (join [שלום ] (answer)) for (2) seconds</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p>צור/כי קוד ששואל מה המאכל האהוב, ואז אומר: "איזה כיף! גם אני אוהב [המאכל]!"</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <code>ask [מה המאכל האהוב עליך?] and wait</code><br>
+                            <code>say (join [איזה כיף! גם אני אוהב ] (answer)) for 3 seconds</code>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 4 -->
+            <div id="lesson4" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🎨 שיעור 4: מחוללי תמונות ורשת פיקסלים (AI Art & Pixels)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> הבנת האופן שבו בינה מלאכותית יוצרת תמונות מחדש ומהם פיקסלים.
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 תחנה 1: מעבדת מדעים - ניסוי חקר: "האם ה-AI מעתיק?"</div>
+                    <div class="experiment-card">
+                        <p>אם נבקש ממחולל תמונות AI לצייר "כלב סגול מעופף בחלל" - האם התמונה הזו הייתה קיימת קודם בגוגל או שה-AI צייר אותה נקודה-אחר-נקודה?</p>
+                        <div class="question-box">
+                            <input type="text" id="q4_1" placeholder="חדשה / צייר מחדש">
+                            <button class="btn-check" onclick="checkText('q4_1', ['חדשה', 'צייר', 'חדש', 'לא была קיימת'], 'fb4_1')">בדוק</button>
+                            <span id="fb4_1" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 תחנה 2: מעבדת מתמטיקה - ניסוי חישוב רשת פיקסלים</div>
+                    <div class="experiment-card">
+                        <p>תמונה קטנה מורכבת מ-10 פיקסלים לרוחב ו-10 פיקסלים לאורך. כמה פיקסלים מורכבים בכל התמונה? ($10 \times 10$)</p>
+                        <div class="question-box">
+                            <input type="number" id="q4_2" placeholder="סך הפיקסלים">
+                            <button class="btn-check" onclick="checkNum('q4_2', 100, 'fb4_2')">בדוק</button>
+                            <span id="fb4_2" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 תחנה 3: מעבדת קוד - החלפת רקעים לפי תשובת משתמש</div>
+                    <p><strong>צעדי העבודה:</strong></p>
+                    <ol class="step-list">
+                        <li>הוסיפו לפרויקט Scratch שני רקעים: רקע חלל (Space) ורקע ים (Underwater).</li>
+                        <li>בנו התניה שמשנה את הרקע לפי המילה שהמשתמש מקליד:</li>
+                    </ol>
+                    <div class="scratch-code-container">
+                        <span class="b-event">when green flag clicked</span><br>
+                        <span class="b-sensing">ask [לאן נטייל? הקלד: חלל / ים] and wait</span><br>
+                        <span class="b-control">if</span> <<span class="b-sensing">answer = [חלל]</span>> <span class="b-control">then</span><br>
+                        │  <span class="b-looks">switch backdrop to [Space]</span><br>
+                        <span class="b-control">else if</span> <<span class="b-sensing">answer = [ים]</span>> <span class="b-control">then</span><br>
+                        │  <span class="b-looks">switch backdrop to [Underwater]</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p>הוסף/י אמירה של הדמות בהתאם לרקע שנבחר ("טסים לחלל!" / "צוללים למים!").</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            הוסף בתוך כל תנאי בלוק של <code>say [...] for 2 seconds</code>.
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 5 -->
+            <div id="lesson5" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🔊 שיעור 5: הדיבור של המחשב (Text-to-Speech)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> הכרת טכנולוגיית המרת טקסט לדיבור (TTS) ושליטה בצליל הקול.
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 תחנה 1: מעבדת מדעים - ניסוי חקר נגישות</div>
+                    <div class="experiment-card">
+                        <p>עצמו עיניים והקשיבו להודעה קולית. כיצד טכנולוגיית TTS (טקסט לדיבור) עוזרת לאנשים עם קשיי ראייה ביום-יום?</p>
+                        <div class="question-box">
+                            <input type="text" id="q5_1" placeholder="מקריאה ספרים / הודעות / ניווט בדרכים">
+                            <button class="btn-check" onclick="checkText('q5_1', ['מקריאה', 'ספרים', 'הודעות', 'ווייז', 'שמיעה'], 'fb5_1')">בדוק</button>
+                            <span id="fb5_1" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 תחנה 2: מעבדת מתמטיקה - ניסוי מהירות הקראה</div>
+                    <div class="experiment-card">
+                        <p>אם המחשב מקריא קצב קבוע של 100 מילים בדקה, כמה מילים הוא יקריא בחצי דקה (30 שניות)? ($100 \div 2$)</p>
+                        <div class="question-box">
+                            <input type="number" id="q5_2" placeholder="מילים">
+                            <button class="btn-check" onclick="checkNum('q5_2', 50, 'fb5_2')">בדוק</button>
+                            <span id="fb5_2" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 תחנה 3: מעבדת קוד - הוספת הרחבת TTS ב-Scratch</div>
+                    <p><strong>צעדי העבודה המדויקים:</strong></p>
+                    <ol class="step-list">
+                        <li>ב-Scratch, לחצו על הכפתור הכחול בפינה התחתונה <strong>הוספת הרחבה (Add Extension)</strong>.</li>
+                        <li>בחר/י בהרחבה <strong>טקסט לדיבור (Text-to-Speech)</strong>.</li>
+                        <li>הרכיבו את הבלוקים הבאים כדי שהדמות תדבר בעברית:</li>
+                    </ol>
+                    <div class="scratch-code-container">
+                        <span class="b-event">when green flag clicked</span><br>
+                        <span class="b-tts">set language to [Hebrew]</span><br>
+                        <span class="b-tts">speak [שלום כיתה ד, אני מחשב מדבר!]</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p>צור/כי קוד שבו המשתמש בוחר אם הדמות תדבר בקול נמוך (ענק) או בקול גבוה (עכבר).</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <code>ask [מי מדבר? הקלד: ענק / עכבר] and wait</code><br>
+                            <code>if < answer = [ענק] > then set pitch to [low], speak [אני ענק!]</code><br>
+                            <code>else if < answer = [עכבר] > then set pitch to [high], speak [אני עכבר!]</code>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 6 -->
+            <div id="lesson6" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🎤 שיעור 6: המחשב מקשיב לקול שלנו (Sound & Reaction)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> מדידת עוצמת הקול מהמיקרופון והפעלת תגובות ב-Scratch כשיש רעש.
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 תחנה 1: מעבדת מדעים - ניסוי חקר חיישן קול</div>
+                    <div class="experiment-card">
+                        <p>המיקרופון ממיר קול למספרים מ-0 (שקט) עד 100 (רעש חזק). מה תהיה העוצמה שתמדדו אם תמחאו כף חזק ליד המיקרופון?</p>
+                        <div class="question-box">
+                            <input type="number" id="q6_1" placeholder="למשל 80-100">
+                            <button class="btn-check" onclick="checkNum('q6_1', 80, 'fb6_1')">בדוק</button>
+                            <span id="fb6_1" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 תחנה 2: מעבדת מתמטיקה - ניסוי סף רגישות (Threshold)</div>
+                    <div class="experiment-card">
+                        <p>קבענו שהדמות תגיב רק אם עוצמת הקול עולה על 50. עוצמת השקט בחדר היא 20. בכמה יחידות צריך להגביר את הרעש? ($50 - 20$)</p>
+                        <div class="question-box">
+                            <input type="number" id="q6_2" placeholder="יחידות">
+                            <button class="btn-check" onclick="checkNum('q6_2', 30, 'fb6_2')">בדוק</button>
+                            <span id="fb6_2" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 תחנה 3: מעבדת קוד - קפיצה ברעש</div>
+                    <p><strong>צעדי העבודה:</strong></p>
+                    <ol class="step-list">
+                        <li>מפלטת <strong>חיישנים</strong>, הרכיבו את חיישן <code>עוצמת קול (loudness)</code>.</li>
+                        <li>בנו לולאה שבודקת באופן רציף אם עוצמת הקול עברה את סף ה-50:</li>
+                    </ol>
+                    <div class="scratch-code-container">
+                        <span class="b-event">when green flag clicked</span><br>
+                        <span class="b-control">forever</span><br>
+                        │  <span class="b-control">if</span> <<span class="b-sensing">(loudness) > (50)</span>> <span class="b-control">then</span><br>
+                        │  │  <span class="b-looks">change y by (50)</span><br>
+                        │  │  <span class="b-control">wait (0.2) seconds</span><br>
+                        │  │  <span class="b-looks">change y by (-50)</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p>גרום/י לגודל של הדמות להשתנות בזמן אמת בהתאם לעוצמת הקול!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <code>forever -> set size to (100 + loudness) %</code>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 7 -->
+            <div id="lesson7" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🤖 שיעור 7: פרויקט מסכם - העוזר הכיתתי החכם</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> חיבור כל הרכיבים (ראייה ממוחשבת + דיבור + תנועה) לעוזר אוטונומי אחד.
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 תחנה 1: מעבדת מדעים - ניסוי שילוב חושים</div>
+                    <div class="experiment-card">
+                        <p>העוזר החכם משלב ראייה (מצלמה) ודיבור (TTS). התאימו בין החוש לטכנולוגיה:</p>
+                        <p>ראייה מקבילה ל: <strong>Teachable Machine</strong> | דיבור מקביל ל: <strong>Text-to-Speech</strong></p>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 תחנה 2: מעבדת מתמטיקה - צירופי תגובות</div>
+                    <div class="experiment-card">
+                        <p>אם לעוזר יש 2 מצבי יד (פתוחה / אגרוף) ו-3 רקעים שונים, כמה צירופים שונים של מצב ורקע אפשר ליצור? ($2 \times 3$)</p>
+                        <div class="question-box">
+                            <input type="number" id="q7_2" placeholder="צירופים">
+                            <button class="btn-check" onclick="checkNum('q7_2', 6, 'fb7_2')">בדוק</button>
+                            <span id="fb7_2" class="feedback-msg"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 תחנה 3: מעבדת קוד - פרויקט העוזר האישי המלא</div>
+                    <p><strong>בניית הקוד המסכם:</strong></p>
+                    <div class="scratch-code-container">
+                        <span class="b-event">when green flag clicked</span><br>
+                        <span class="b-tts">set language to [Hebrew]</span><br>
+                        <span class="b-control">forever</span><br>
+                        │  <span class="b-control">if</span> <<span class="b-sensing">AI model detects [אגרוף]</span>> <span class="b-control">then</span><br>
+                        │  │  <span class="b-looks">switch backdrop to [Night City]</span><br>
+                        │  │  <span class="b-tts">speak [מצב אגרוף הופעל!]</span><br>
+                        │  │  <span class="b-control">wait (2) seconds</span><br>
+                        │  <span class="b-control">else if</span> <<span class="b-sensing">AI model detects [יד פתוחה]</span>> <span class="b-control">then</span><br>
+                        │  │  <span class="b-looks">switch backdrop to [Spotlight]</span><br>
+                        │  │  <span class="b-tts">speak [שלום! יום מקסים!]</span><br>
+                        │  │  <span class="b-control">wait (2) seconds</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה מסכמת</div>
+                    <p>ברכות! סיימתם את הפרויקט המסכם. נסו להוסיף תגובה קולית ייחודית גם לסימן השלום!</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- סימולטור Scratch צדי -->
+        <div class="sim-card">
+            <h3>🎮 סימולטור Scratch & AI</h3>
+            <div class="stage-box" id="stage">
+                <div class="speech-bubble" id="bubble">שלום!</div>
+                <div class="sprite" id="sprite">🐱</div>
+            </div>
+            <button class="sim-btn" onclick="runSim()">▶ הרץ קוד</button>
+            <p id="simStatus" style="font-size: 0.85rem; margin-top: 10px; color: #cbd5e1;">לחץ על הרץ קוד לצפייה בהדגמה</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentTab = 1;
+
+    function switchTab(tabIndex) {
+        currentTab = tabIndex;
+        document.querySelectorAll('.lesson-page').forEach((el, idx) => {
+            el.classList.toggle('active', (idx + 1) === tabIndex);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', (idx + 1) === tabIndex);
+        });
+        resetSim();
+    }
+
+    function checkText(inputId, keywords, fbId) {
+        let val = document.getElementById(inputId).value.trim().toLowerCase();
+        let isCorrect = keywords.some(kw => val.includes(kw));
+        if (isCorrect) {
+            setFeedback(fbId, "✓ כל הכבוד! תשובה נכונה!", true);
+        } else {
+            setFeedback(fbId, "✗ נסה שנית...", false);
+        }
+    }
+
+    function checkNum(inputId, expectedNum, fbId) {
+        let val = parseFloat(document.getElementById(inputId).value);
+        if (val === expectedNum || (inputId === 'q6_1' && val >= 70)) {
+            setFeedback(fbId, "✓ תשובה מדויקת!", true);
+        } else {
+            setFeedback(fbId, "✗ נסה שנית...", false);
+        }
+    }
+
+    function setFeedback(fbId, text, isCorrect) {
+        let fb = document.getElementById(fbId);
+        fb.innerText = text;
+        fb.className = "feedback-msg " + (isCorrect ? "correct" : "incorrect");
+    }
+
+    function resetSim() {
+        const sprite = document.getElementById('sprite');
+        const bubble = document.getElementById('bubble');
+        const stage = document.getElementById('stage');
+        sprite.style.transform = "scale(1) translateY(0)";
+        sprite.innerText = "🐱";
+        bubble.style.display = "none";
+        stage.style.background = "#ffffff";
+        document.getElementById('simStatus').innerText = "מוכן להרצת שיעור " + currentTab;
+    }
+
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            let utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'he-IL';
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    function runSim() {
+        const sprite = document.getElementById('sprite');
+        const bubble = document.getElementById('bubble');
+        const stage = document.getElementById('stage');
+        const status = document.getElementById('simStatus');
+
+        resetSim();
+
+        if (currentTab === 1 || currentTab === 2) {
+            status.innerText = "✊ מזהה אגרוף...";
+            sprite.innerText = "🦅";
+            sprite.style.transform = "translateY(-20px)";
+            setTimeout(() => {
+                status.innerText = "🖐️ מזהה יד פתוחה...";
+                sprite.innerText = "🐱";
+                sprite.style.transform = "translateY(0)";
+            }, 1500);
+        } else if (currentTab === 3) {
+            bubble.innerText = "שלום תלמיד חביב!";
+            bubble.style.display = "block";
+            status.innerText = "🗣️ מחבר מילים...";
+        } else if (currentTab === 4) {
+            stage.style.background = "#0f172a";
+            sprite.innerText = "🚀";
+            status.innerText = "🌌 החלפת רקע לחלל!";
+        } else if (currentTab === 5) {
+            bubble.innerText = "שלום כיתה ד!";
+            bubble.style.display = "block";
+            status.innerText = "🔊 מפעיל Text-to-Speech...";
+            speakText("שלום כיתה ד, אני מחשב מדבר");
+        } else if (currentTab === 6) {
+            status.innerText = "🎤 רעש נקלט! הדמות קופצת!";
+            sprite.style.transform = "translateY(-40px)";
+            setTimeout(() => { sprite.style.transform = "translateY(0)"; }, 500);
+        } else if (currentTab === 7) {
+            stage.style.background = "#312e81";
+            bubble.innerText = "מצב אגרוף הופעל!";
+            bubble.style.display = "block";
+            status.innerText = "🤖 עוזר חכם בפעולה!";
+            speakText("מצב אגרוף הופעל");
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מעבדת ה-STEM: המכונה המופלאה והקוד | כיתה ד'</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #EEF2FF;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --danger: #EF4444;
+            --bg-main: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            
+            /* Scratch Official Block Colors */
+            --scratch-motion: #4C97FF;
+            --scratch-looks: #9966FF;
+            --scratch-sound: #CF63CF;
+            --scratch-events: #FFBF00;
+            --scratch-control: #FFAB19;
+            --scratch-sensing: #5CB1D6;
+            --scratch-operators: #59C059;
+            --scratch-variables: #FF8C1A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #3B82F6 0%, #4F46E5 50%, #7C3AED 100%);
+            color: white;
+            padding: 25px 20px 20px 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .header-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Student Profile Bar */
+        .student-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 2px solid #E2E8F0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            align-items: center;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .input-group input, .input-group select {
+            padding: 10px 14px;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            font-family: 'Rubik', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        .progress-box {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .progress-bar-bg {
+            background: #E2E8F0;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #10B981, #059669);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* STEM Triangle Intro */
+        .stem-triangle-box {
+            background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(30, 27, 75, 0.2);
+        }
+
+        .stem-triangle-title {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #FDE047;
+            font-weight: 700;
+        }
+
+        .stem-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .stem-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 18px;
+            transition: transform 0.2s;
+        }
+
+        .stem-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stem-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Lesson Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            scrollbar-width: thin;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .tab-btn .badge-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #CBD5E1;
+        }
+
+        .tab-btn.completed .badge-status {
+            background: #10B981;
+        }
+
+        /* Lesson Main Content Container */
+        .lesson-container {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .lesson-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lesson-header {
+            background: white;
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border-right: 6px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lesson-title-box h2 {
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .lesson-goal {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Stations Grid */
+        .stations-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .station-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .station-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 6px;
+        }
+
+        .station-science::before { background: #10B981; }
+        .station-math::before { background: #EF4444; }
+        .station-code::before { background: #3B82F6; }
+
+        .station-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #F1F5F9;
+        }
+
+        .station-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .station-science .station-icon { background: #10B981; }
+        .station-math .station-icon { background: #EF4444; }
+        .station-code .station-icon { background: #3B82F6; }
+
+        .station-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .task-list {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .task-list li {
+            position: relative;
+            padding-right: 22px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .task-list li::before {
+            content: '•';
+            position: absolute;
+            right: 5px;
+            color: var(--primary);
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .question-box {
+            background: #F8FAFC;
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .question-box label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        .question-box textarea, .question-box input[type="text"], .question-box input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #CBD5E1;
+            border-radius: 8px;
+            font-family: 'Rubik', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .question-box textarea:focus, .question-box input:focus {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        /* Did You Know Box */
+        .did-you-know {
+            background: #FEF3C7;
+            border-right: 5px solid #F59E0B;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .did-you-know i {
+            font-size: 1.6rem;
+            color: #D97706;
+            margin-top: 2px;
+        }
+
+        .did-you-know-text h5 {
+            font-size: 1rem;
+            color: #92400E;
+            margin-bottom: 3px;
+        }
+
+        .did-you-know-text p {
+            font-size: 0.9rem;
+            color: #78350F;
+        }
+
+        /* Authentic Scratch Blocks CSS */
+        .scratch-code-area {
+            background: #F1F5F9;
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Rubik', sans-serif;
+            direction: rtl;
+        }
+
+        .scratch-block {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin: 3px 0;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .block-events { background-color: var(--scratch-events); color: #402000; }
+        .block-motion { background-color: var(--scratch-motion); }
+        .block-looks { background-color: var(--scratch-looks); }
+        .block-sound { background-color: var(--scratch-sound); }
+        .block-control { background-color: var(--scratch-control); }
+        .block-sensing { background-color: var(--scratch-sensing); }
+        .block-variables { background-color: var(--scratch-variables); }
+
+        .block-input {
+            background: white;
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: inline-block;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .block-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            padding-right: 15px;
+            border-right: 3px solid #CBD5E1;
+            margin: 5px 0;
+        }
+
+        /* Interactive Canvas Sandbox */
+        .canvas-container {
+            background: #0F172A;
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .canvas-title {
+            color: #94A3B8;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        canvas {
+            background: #1E293B;
+            border-radius: 10px;
+            max-width: 100%;
+            height: auto;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+
+        .canvas-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+        }
+
+        /* Enrichment Accordion */
+        .enrichment-box {
+            background: #F0FDFA;
+            border: 2px solid #99F6E4;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .enrichment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            color: #0F766E;
+            font-size: 1.05rem;
+        }
+
+        .enrichment-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #99F6E4;
+        }
+
+        .enrichment-content.show {
+            display: block;
+        }
+
+        /* Certificate Modal / Print Area */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .certificate-card {
+            background: white;
+            border: 12px double #4F46E5;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .certificate-title {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 2.2rem;
+            color: #312E81;
+            margin-bottom: 10px;
+        }
+
+        .certificate-name {
+            font-size: 2rem;
+            color: #4F46E5;
+            font-weight: 800;
+            border-bottom: 2px solid #4F46E5;
+            display: inline-block;
+            padding: 0 20px;
+            margin: 15px 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-title { font-size: 1.6rem; }
+            .student-card { grid-template-columns: 1fr; }
+            .lesson-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-title">
+            <i class="fa-solid fa-microchip"></i>
+            מעבדת ה-STEM: המכונה המופלאה והקוד
+        </div>
+        <div class="header-subtitle">חוברת עבודה וסביבת למידה אינטראקטיבית – כיתה ד'</div>
+    </header>
+
+    <div class="container">
+
+        <!-- Student Profile Card -->
+        <div class="student-card">
+            <div class="input-group">
+                <label><i class="fa-solid fa-user"></i> שם התלמיד/ה:</label>
+                <input type="text" id="studentName" placeholder="הכנס/י שם מלא..." oninput="updateProfile()">
+            </div>
+            <div class="input-group">
+                <label><i class="fa-solid fa-school"></i> כיתה:</label>
+                <input type="text" id="studentClass" value="כיתה ד'" oninput="updateProfile()">
+            </div>
+            <div class="input-group">
+                <label><i class="fa-solid fa-id-badge"></i> תפקיד במעבדה:</label>
+                <select id="studentRole" onchange="updateProfile()">
+                    <option value="מתכנת">מתכנת/ת (Coder)</option>
+                    <option value="נווט">נווט/ת (Navigator)</option>
+                    <option value="חוקר STEM">חוקר/ת STEM</option>
+                </select>
+            </div>
+            <div class="progress-box">
+                <div style="font-weight: 700; font-size: 0.85rem; color: #3730A3;">
+                    התקדמות ביחידה: <span id="progressText">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEM Triangle Intro Box -->
+        <div class="stem-triangle-box">
+            <div class="stem-triangle-title">🌟 ברוכים הבאים למשולש ה-STEM!</div>
+            <div style="text-align: center; margin-bottom: 15px; font-size: 0.95rem; opacity: 0.9;">
+                במעבדה שלנו, שום מקצוע לא עומד לבד. הכל מחובר ומשלים זה את זה!
+            </div>
+            <div class="stem-cards">
+                <div class="stem-card">
+                    <h4>🔬 מדעים</h4>
+                    <p>אנו חוקרים את הטבע, כוחות פיזיקליים, השרירים וגוף האדם.</p>
+                </div>
+                <div class="stem-card">
+                    <h4>🔴 מתמטיקה</h4>
+                    <p>אנו מודדים זוויות, מחשבים קצב, משרטטים ומזהים חוקיות.</p>
+                </div>
+                <div class="stem-card">
+                    <h4>🟦 תכנות וחשיבה מחשובית</h4>
+                    <p>אנו בונים מודלים, סימולציות ומשחקים שמחקים את המציאות בסקראץ'.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs for Lessons -->
+        <div class="nav-tabs" id="navTabs">
+            <button class="tab-btn active" onclick="switchLesson(1)">
+                <span class="badge-status" id="badge1"></span>
+                1. המרפק הביוני 🦾
+            </button>
+            <button class="tab-btn" onclick="switchLesson(2)">
+                <span class="badge-status" id="badge2"></span>
+                2. הלב הפועם 💓
+            </button>
+            <button class="tab-btn" onclick="switchLesson(3)">
+                <span class="badge-status" id="badge3"></span>
+                3. מבוך כלי הדם 🛣️
+            </button>
+            <button class="tab-btn" onclick="switchLesson(4)">
+                <span class="badge-status" id="badge4"></span>
+                4. במאמץ רב! 🔢
+            </button>
+            <button class="tab-btn" onclick="switchLesson(5)">
+                <span class="badge-status" id="badge5"></span>
+                5. הגנת המערכת 🛡️
+            </button>
+            <button class="tab-btn" onclick="switchLesson(6)">
+                <span class="badge-status" id="badge6"></span>
+                6. המוח פוקד 🧠
+            </button>
+            <button class="tab-btn" onclick="switchLesson(7)">
+                <span class="badge-status" id="badge7"></span>
+                7. מסיק האתרוגים 🌾
+            </button>
+            <button class="tab-btn" onclick="switchLesson(8)" style="background: #FEF3C7; border-color: #F59E0B;">
+                <span class="badge-status" id="badge8"></span>
+                🏆 פרויקט סיום
+            </button>
+        </div>
+
+        <!-- ================= LESSON 1 ================= -->
+        <div class="lesson-container active" id="lesson1">
+            <div class="lesson-header">
+                <div class="lesson-title-box">
+                    <h2>🦾 שיעור 1: המרפק הביוני</h2>
+                    <div class="lesson-goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        מטרה: חקירת מנגנון השרירים והמפרקים, מדידת זוויות, ובניית מודל דיגיטלי בסקראץ' הסובב סביב ציר Pivot.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <!-- Science Station -->
+                <div class="station-card station-science">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-flask"></i></div>
+                        <div class="station-title">🟢 תחנה 1: מעבדת מדעים – "השריר המושך"</div>
+                    </div>
+                    <ul class="task-list">
+                        <li><strong>ציוד נדרש:</strong> 2 מקלות ארטיק, סיכה מתפצלת, גומייה משרדית.</li>
+                        <li><strong>מה עושים?</strong> חברו את שני המקלות בקצה בסיכה המתפצלת (זהו המפרק). מתחו גומייה בין מרכז המקל העליון למרכז התחתון (שריר ה-Biceps). קצרו/כווצו את הגומייה.</li>
+                    </ul>
+                    <div class="question-box">
+                        <label>❓ שאלה למעקב: מה קורה למקל התחתון כשהגומייה מתכווצת?</label>
+                        <textarea id="q1_science" rows="2" placeholder="כתבו את תשובתכם כאן..." onchange="saveAnswer('q1_science')"></textarea>
+                    </div>
+                </div>
+
+                <!-- Math Station -->
+                <div class="station-card station-math">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-calculator"></i></div>
+                        <div class="station-title">🔴 תחנה 2: מעבדת מתמטיקה – "מודדים תנועה"</div>
+                    </div>
+                    <p style="margin-bottom: 10px;">עבדו בזוגות: מודדים בעזרת מד-זווית את הזווית הנוצרת במרפק בתנועות שונות:</p>
+                    <div class="question-box">
+                        <label>1. מתחו את היד קדימה לגמרי. זוהי זווית שטוחה של:</label>
+                        <input type="number" id="q1_math1" placeholder="כמה מעלות?" onchange="saveAnswer('q1_math1')">
+                        <label style="margin-top: 10px;">2. קפלו את היד לצורת "L". זוהי זווית ישרה של:</label>
+                        <input type="number" id="q1_math2" placeholder="כמה מעלות?" onchange="saveAnswer('q1_math2')">
+                        <label style="margin-top: 10px;">3. קפלו את היד חזק לכיוון הכתף. זוהי זווית חדה (פחות מ-):</label>
+                        <input type="number" id="q1_math3" placeholder="פחות מכמה מעלות?" onchange="saveAnswer('q1_math3')">
+                    </div>
+                </div>
+
+                <!-- Code Station -->
+                <div class="station-card station-code">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="station-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית – "המרפק הווירטואלי"</div>
+                    </div>
+                    
+                    <div class="did-you-know">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div class="did-you-know-text">
+                            <h5>💡 הידעת?</h5>
+                            <p>מהנדסים המפתחים פרוטזות (ידיים רובוטיות) משתמשים במנועי סרבו (Servo Motors). מנועים אלו מקבלים פקודות מדויקות במעלות כדי לסובב את המפרק בדיוק כמו היד האנושית!</p>
+                        </div>
+                    </div>
+
+                    <div style="font-weight: 700; margin-bottom: 8px;">🪜 מדריך לבניית הקוד – שלב אחר שלב:</div>
+                    <ol style="margin-right: 20px; margin-bottom: 15px;">
+                        <li>צרו דמות מלבנית כחולה (ה"אמה").</li>
+                        <li><strong>הגדרת Pivot:</strong> גררו את המלבן כך שהקצה השמאלי יישב בדיוק על סימן ה-+ (מרכז ציור הדמות). זה הסוד שגורם ליד להסתובב מהמפרק!</li>
+                        <li>תכננו את מקשי החצים למעלה ולמטה לסובב את המפרק.</li>
+                    </ol>
+
+                    <div style="font-weight: 700; margin-bottom: 5px;">🧩 בלוקי הסקראץ' שלכם:</div>
+                    <div class="scratch-code-area">
+                        <div class="scratch-block block-events">
+                            <i class="fa-solid fa-keyboard"></i> כאשר נלחץ מקש <span class="block-input">חץ למעלה</span>
+                        </div><br>
+                        <div class="scratch-block block-motion">
+                            <i class="fa-solid fa-arrow-rotate-left"></i> הסתובב <span class="block-input">15</span> מעלות ↺
+                        </div>
+                        <br><br>
+                        <div class="scratch-block block-events">
+                            <i class="fa-solid fa-keyboard"></i> כאשר נלחץ מקש <span class="block-input">חץ למטה</span>
+                        </div><br>
+                        <div class="scratch-block block-motion">
+                            <i class="fa-solid fa-arrow-rotate-right"></i> הסתובב <span class="block-input">15</span> מעלות ↻
+                        </div>
+                    </div>
+
+                    <!-- Canvas Interactive Demo -->
+                    <div class="canvas-container">
+                        <div class="canvas-title">
+                            <span>🖥️ הנסיין האינטראקטיבי: המרפק הביוני</span>
+                            <span id="armAngleText" style="color: #60A5FA; font-weight: bold;">זווית נוכחית: 0°</span>
+                        </div>
+                        <canvas id="canvas1" width="500" height="220"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn-action" onclick="rotateArm(-15)"><i class="fa-solid fa-arrow-up"></i> חץ למעלה (כווץ ↺)</button>
+                            <button class="btn-action" onclick="rotateArm(15)"><i class="fa-solid fa-arrow-down"></i> חץ למטה (הרפה ↻)</button>
+                            <button class="btn-action btn-secondary" onclick="resetArm()">איפוס</button>
+                        </div>
+                    </div>
+
+                    <!-- Enrichment Challenge -->
+                    <div class="enrichment-box">
+                        <div class="enrichment-header" onclick="toggleEnrichment(1)">
+                            <span>⭐ אתגר העשרה למהירים: הוספת שריר מתכווץ (Biceps)</span>
+                            <i class="fa-solid fa-chevron-down" id="enrichIcon1"></i>
+                        </div>
+                        <div class="enrichment-content" id="enrichContent1">
+                            <p style="margin-bottom: 10px;">הוסיפו דמות של "שריר" (עיגול אדום). בלחיצה על חץ למעלה הוא גדל (+10), וכשלוחצים על חץ למטה הוא קטן (-10).</p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block block-events">כאשר נלחץ מקש <span class="block-input">חץ למעלה</span></div><br>
+                                <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">10</span></div><br>
+                                <div class="scratch-block block-looks">קבע אפקט <span class="block-input">צבע</span> ל- <span class="block-input">50</span></div>
+                                <br><br>
+                                <div class="scratch-block block-events">כאשר נלחץ מקש <span class="block-input">חץ למטה</span></div><br>
+                                <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">-10</span></div><br>
+                                <div class="scratch-block block-looks">נקה אפקטים גרפיים</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LESSON 2 ================= -->
+        <div class="lesson-container" id="lesson2">
+            <div class="lesson-header">
+                <div class="lesson-title-box">
+                    <h2>💓 שיעור 2: הלב הפועם</h2>
+                    <div class="lesson-goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        מטרה: הבנת מחזוריות פעימות הלב, חישוב קצב דופק בדקה באמצעות מכפלות, ובניית אנימציית לולאה אינסופית (Forever Loop) בסקראץ'.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <!-- Science Station -->
+                <div class="station-card station-science">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <div class="station-title">🟢 תחנה 1: מעבדת מדעים – "תחנת השאיבה"</div>
+                    </div>
+                    <p>הניחו שתי אצבעות על שורש כף היד או על הצוואר. חפשו את הפעימה. הלב הוא שריר הפועל כמשאבה: מתכווץ (דוחף דם) ומרפה (מתמלא בדם).</p>
+                    <div class="question-box">
+                        <label>❓ שאלה למעקב: האם הקצב שמרגישים במנוחה הוא קבוע או משתנה כל רגע?</label>
+                        <textarea id="q2_science" rows="2" placeholder="כתבו את תשובתכם..." onchange="saveAnswer('q2_science')"></textarea>
+                    </div>
+                </div>
+
+                <!-- Math Station -->
+                <div class="station-card station-math">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-calculator"></i></div>
+                        <div class="station-title">🔴 תחנה 2: מעבדת מתמטיקה – "מכפילים פעימות"</div>
+                    </div>
+                    <p>הפעילו סטופר ל-10 שניות וספרו את פעימות הלב שלכם במנוחה:</p>
+                    <div class="question-box">
+                        <label>1. מספר פעימות ב-10 שניות:</label>
+                        <input type="number" id="q2_math_beats" placeholder="למשל 12" oninput="calcPulse()">
+                        <div style="margin-top: 10px; font-weight: bold; color: #DC2626;">
+                            🧮 חישוב מתמטי: בדקה יש 60 שניות ($10 \text{ שניות} \times 6$).
+                        </div>
+                        <label style="margin-top: 8px;">2. דופק בדקה (פעימות ב-10 שניות × 6):</label>
+                        <input type="number" id="q2_math_result" readonly placeholder="תוצאה תופיע אוטומטית..." style="background: #E2E8F0;">
+                    </div>
+                </div>
+
+                <!-- Code Station -->
+                <div class="station-card station-code">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="station-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית – "לולאת חיים"</div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div class="did-you-know-text">
+                            <h5>💡 הידעת?</h5>
+                            <p>הלב האנושי פועם כ-100,000 פעמים ביום ללא הפסקה! בבתי חולים, המוניטור הרפואי מריץ קוד מחשב בלולאה אינסופית שדוגמת את הדופק בזמן אמת.</p>
+                        </div>
+                    </div>
+
+                    <div style="font-weight: 700; margin-bottom: 5px;">🧩 בלוקי הקוד בסקראץ':</div>
+                    <div class="scratch-code-area">
+                        <div class="scratch-block block-events"><i class="fa-solid fa-flag"></i> כאשר לוחצים על דגל ירוק</div>
+                        <div class="block-stack">
+                            <div class="scratch-block block-control">לעולם</div>
+                            <div class="block-stack">
+                                <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">15</span></div>
+                                <div class="scratch-block block-control">חכה <span class="block-input">0.4</span> שניות</div>
+                                <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">-15</span></div>
+                                <div class="scratch-block block-control">חכה <span class="block-input">0.4</span> שניות</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Interactive Demo -->
+                    <div class="canvas-container">
+                        <div class="canvas-title">
+                            <span>🖥️ סימולטור הלב הפועם</span>
+                            <span id="heartRateLabel" style="color: #EC4899; font-weight: bold;">דופק: 75 BPM</span>
+                        </div>
+                        <canvas id="canvas2" width="500" height="220"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn-action" onclick="toggleHeartBeat()"><i class="fa-solid fa-play"></i> הפעל / עצור לולאה</button>
+                            <button class="btn-action btn-secondary" onclick="playHeartSound()"><i class="fa-solid fa-volume-high"></i> השמע צליל פעימה</button>
+                        </div>
+                    </div>
+
+                    <!-- Enrichment Challenge -->
+                    <div class="enrichment-box">
+                        <div class="enrichment-header" onclick="toggleEnrichment(2)">
+                            <span>⭐ אתגר העשרה: הוספת צליל והחלפת תלבושות</span>
+                            <i class="fa-solid fa-chevron-down" id="enrichIcon2"></i>
+                        </div>
+                        <div class="enrichment-content" id="enrichContent2">
+                            <p>הוסיפו צליל (Pop/Heartbeat) מהגלרייה שיקרה בדיוק כשהלב גדל, והחליפו תלבושת (צבע) בכל פעימה!</p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block block-events">כאשר לוחצים על דגל ירוק</div>
+                                <div class="block-stack">
+                                    <div class="scratch-block block-control">לעולם</div>
+                                    <div class="block-stack">
+                                        <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">15</span></div>
+                                        <div class="scratch-block block-sound">נגן צליל <span class="block-input">Pop</span> עד לסיום</div>
+                                        <div class="scratch-block block-looks">החלף תלבושת לתלבושת הבאה</div>
+                                        <div class="scratch-block block-control">חכה <span class="block-input">0.3</span> שניות</div>
+                                        <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">-15</span></div>
+                                        <div class="scratch-block block-control">חכה <span class="block-input">0.3</span> שניות</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LESSON 3 ================= -->
+        <div class="lesson-container" id="lesson3">
+            <div class="lesson-header">
+                <div class="lesson-title-box">
+                    <h2>🛣️ שיעור 3: מבוך כלי הדם</h2>
+                    <div class="lesson-goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        מטרה: שילוב בין זרימת הדם בעורקים, שרטוט ישרים מקבילים ומאונכים, ותכנות אלגוריתם מבוסס רצף פקודות (Sequence).
+                    </div>
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <!-- Science Station -->
+                <div class="station-card station-science">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-route"></i></div>
+                        <div class="station-title">🟢 תחנה 1: מעבדת מדעים – "אוטוסטרדת החמצן"</div>
+                    </div>
+                    <p>הדם זורם מהלב אל איברי הגוף דרך צינורות שנקראים עורקים. כדי שהחמצן יגיע במהירות, הצינורות צריכים להיות פתוחים, חלקים וללא חסימות.</p>
+                    <div class="question-box">
+                        <label>❓ שאלה למעקב: מה יקרה לזרימת הדם אם צינור העורק ייצר היצרות פתאומית?</label>
+                        <textarea id="q3_science" rows="2" placeholder="כתבו את תשובתכם..." onchange="saveAnswer('q3_science')"></textarea>
+                    </div>
+                </div>
+
+                <!-- Math Station -->
+                <div class="station-card station-math">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+                        <div class="station-title">🔴 תחנה 2: מעבדת מתמטיקה – "משרטטים עורק"</div>
+                    </div>
+                    <ul class="task-list">
+                        <li>שרטטו בדף שני קווים מקבילים באורך 10 ס"מ במרחק 2 ס"מ זה מזה.</li>
+                        <li>בסוף המסלול, שרטטו פנייה ימינה בזווית ישרה של 90° (קווים מאונכים).</li>
+                    </ul>
+                </div>
+
+                <!-- Code Station -->
+                <div class="station-card station-code">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="station-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית – "מסע כדורית הדם"</div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div class="did-you-know-text">
+                            <h5>💡 הידעת?</h5>
+                            <p>אורך כל כלי הדם בגופו של אדם מבוגר מקצה לקצה הוא כ-100,000 קילומטרים! זה מספיק כדי להקיף את כדור הארץ למעלה מפעמיים!</p>
+                        </div>
+                    </div>
+
+                    <div style="font-weight: 700; margin-bottom: 5px;">🧩 אלגוריתם רצף פקודות (Sequence):</div>
+                    <div class="scratch-code-area">
+                        <div class="scratch-block block-events">כאשר נלחץ מקש <span class="block-input">רווח</span></div><br>
+                        <div class="scratch-block block-motion">קפוץ אל x: <span class="block-input">-180</span> y: <span class="block-input">100</span></div>
+                        <div class="block-stack">
+                            <div class="scratch-block block-control">חזור <span class="block-input">10</span> פעמים</div>
+                            <div class="block-stack">
+                                <div class="scratch-block block-motion">זוז <span class="block-input">15</span> צעדים</div>
+                            </div>
+                        </div>
+                        <div class="scratch-block block-motion">הסתובב <span class="block-input">90</span> מעלות ↻</div>
+                        <div class="block-stack">
+                            <div class="scratch-block block-control">חזור <span class="block-input">10</span> פעמים</div>
+                            <div class="block-stack">
+                                <div class="scratch-block block-motion">זוז <span class="block-input">15</span> צעדים</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Interactive Demo -->
+                    <div class="canvas-container">
+                        <div class="canvas-title">
+                            <span>🖥️ ניווט כדורית הדם בעורק L</span>
+                            <span id="mazeStatus" style="color: #34D399;">מצב: מוכן להזנקה</span>
+                        </div>
+                        <canvas id="canvas3" width="500" height="220"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn-action" onclick="runBloodCell()"><i class="fa-solid fa-play"></i> הרץ אלגוריתם (רווח)</button>
+                            <button class="btn-action btn-secondary" onclick="resetBloodCell()">איפוס מיקום</button>
+                        </div>
+                    </div>
+
+                    <!-- Enrichment Challenge -->
+                    <div class="enrichment-box">
+                        <div class="enrichment-header" onclick="toggleEnrichment(3)">
+                            <span>⭐ אתגר העשרה: חיישן נגיעה בדופן (התנגשות)</span>
+                            <i class="fa-solid fa-chevron-down" id="enrichIcon3"></i>
+                        </div>
+                        <div class="enrichment-content" id="enrichContent3">
+                            <p>אם כדורית הדם נוגעת בדופן העורק (צבע שחור), מופיעה הודעת אזהרה: "חסימה בעורק!" והיא חוזרת להתחלה.</p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block block-events">כאשר לוחצים על דגל ירוק</div>
+                                <div class="block-stack">
+                                    <div class="scratch-block block-control">לעולם</div>
+                                    <div class="block-stack">
+                                        <div class="scratch-block block-control">אם <span class="scratch-block block-sensing">נוגע בצבע <span class="block-input" style="background: black; color: white;">שחור</span>?</span> אז</div>
+                                        <div class="block-stack">
+                                            <div class="scratch-block block-looks">אמור <span class="block-input">חסימה בעורק!</span> למשך <span class="block-input">2</span> שניות</div>
+                                            <div class="scratch-block block-motion">קפוץ אל x: <span class="block-input">-180</span> y: <span class="block-input">100</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LESSON 4 ================= -->
+        <div class="lesson-container" id="lesson4">
+            <div class="lesson-header">
+                <div class="lesson-title-box">
+                    <h2>🔢 שיעור 4: במאמץ רב!</h2>
+                    <div class="lesson-goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        מטרה: בחינת השפעת הפעילות הגופנית על קצב הלב, חישוב כפולות גדולות, ויצירת/עדכון משתנה (Variable) בסקראץ'.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <!-- Science Station -->
+                <div class="station-card station-science">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-person-running"></i></div>
+                        <div class="station-title">🟢 תחנה 1: מעבדת מדעים – "הלב מתאמץ"</div>
+                    </div>
+                    <p>1. מדדו דופק ב-10 שניות במנוחה. <br>2. בצעו 20 קפיצות Jumping Jacks במקום! <br>3. מדדו שוב דופק ב-10 שניות.</p>
+                    <div class="question-box">
+                        <label>❓ שאלה למעקב: מה קרה לדופק לאחר המאמץ הגופני? מדוע?</label>
+                        <textarea id="q4_science" rows="2" placeholder="כתבו את תשובתכם..." onchange="saveAnswer('q4_science')"></textarea>
+                    </div>
+                </div>
+
+                <!-- Math Station -->
+                <div class="station-card station-math">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-calculator"></i></div>
+                        <div class="station-title">🔴 תחנה 2: מעבדת מתמטיקה – "מספרים ענקיים"</div>
+                    </div>
+                    <p>נניח שבזמן ריצה הלב פועם 150 פעמים בדקה:</p>
+                    <div class="question-box">
+                        <label>1. כמה פעימות יתרחשו במהלך ריצה של 10 דקות? ($150 \times 10$):</label>
+                        <input type="number" id="q4_math1" placeholder="תשובה..." onchange="saveAnswer('q4_math1')">
+                        <label style="margin-top: 10px;">2. אתגר אלופים: כמה פעימות בשעתיים אימון ($120 \text{ דקות}$)? ($150 \times 120$):</label>
+                        <input type="number" id="q4_math2" placeholder="תשובה..." onchange="saveAnswer('q4_math2')">
+                    </div>
+                </div>
+
+                <!-- Code Station -->
+                <div class="station-card station-code">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="station-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית – "המוניטור הסופר"</div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div class="did-you-know-text">
+                            <h5>💡 הידעת?</h5>
+                            <p>משתנה (Variable) בתכנות הוא כמו קופסה בזיכרון המחשב עם שם, שאפשר לשמור ולעדכן בתוכה ערכים – כמו ניקוד, דופק או זמן!</p>
+                        </div>
+                    </div>
+
+                    <div style="font-weight: 700; margin-bottom: 5px;">🧩 עדכון משתנה בקוד:</div>
+                    <div class="scratch-code-area">
+                        <div class="scratch-block block-events">כאשר לוחצים על דגל ירוק</div><br>
+                        <div class="scratch-block block-variables">קבע <span class="block-input">דופק</span> ל- <span class="block-input">0</span></div>
+                        <div class="block-stack">
+                            <div class="scratch-block block-control">לעולם</div>
+                            <div class="block-stack">
+                                <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">10</span></div>
+                                <div class="scratch-block block-variables">שנה <span class="block-input">דופק</span> ב- <span class="block-input">1</span></div>
+                                <div class="scratch-block block-control">חכה <span class="block-input">0.5</span> שניות</div>
+                                <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">-10</span></div>
+                                <div class="scratch-block block-control">חכה <span class="block-input">0.5</span> שניות</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Interactive Demo -->
+                    <div class="canvas-container">
+                        <div class="canvas-title">
+                            <span>🖥️ מוניטור הדופק עם משתנה חי</span>
+                            <span style="color: #F97316; font-weight: bold; font-size: 1.1rem;">
+                                📦 משתנה [דופק]: <span id="pulseVarValue">0</span>
+                            </span>
+                        </div>
+                        <canvas id="canvas4" width="500" height="200"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn-action" onclick="triggerEffort()"><i class="fa-solid fa-person-running"></i> התחל ריצה! (קצב מהיר)</button>
+                            <button class="btn-action btn-secondary" onclick="resetPulseVar()">אפס משתנה</button>
+                        </div>
+                    </div>
+
+                    <!-- Enrichment Challenge -->
+                    <div class="enrichment-box">
+                        <div class="enrichment-header" onclick="toggleEnrichment(4)">
+                            <span>⭐ אתגר העשרה: כפתור נעלי ספורט ומסרים</span>
+                            <i class="fa-solid fa-chevron-down" id="enrichIcon4"></i>
+                        </div>
+                        <div class="enrichment-content" id="enrichContent4">
+                            <div class="scratch-code-area">
+                                <strong>קוד לדמות נעלי הספורט:</strong><br>
+                                <div class="scratch-block block-events">כאשר נלחץ על דמות זו</div><br>
+                                <div class="scratch-block block-events">שדר מסר <span class="block-input">התחל ריצה!</span></div>
+                                <br><br>
+                                <strong>קוד לדמות הלב:</strong><br>
+                                <div class="scratch-block block-events">כאשר מתקבל מסר <span class="block-input">התחל ריצה!</span></div>
+                                <div class="block-stack">
+                                    <div class="scratch-block block-control">לעולם</div>
+                                    <div class="block-stack">
+                                        <div class="scratch-block block-variables">שנה <span class="block-input">דופק</span> ב- <span class="block-input">2</span></div>
+                                        <div class="scratch-block block-control">חכה <span class="block-input">0.2</span> שניות</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LESSON 5 ================= -->
+        <div class="lesson-container" id="lesson5">
+            <div class="lesson-header">
+                <div class="lesson-title-box">
+                    <h2>🛡️ שיעור 5: הגנת המערכת</h2>
+                    <div class="lesson-goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        מטרה: עקרונות מערכת החיסון (תאי דם לבנים), ניתוח פסוקי תנאי לוגיים, ותכנות מבנה תנאי (If...Then) וחיישן מגע.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <!-- Science Station -->
+                <div class="station-card station-science">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="station-title">🟢 תחנה 1: מעבדת מדעים – "הבולשת הלבנה"</div>
+                    </div>
+                    <p>תאי הדם הלבנים פועלים כשוטרים בגוף. הם מסיירים בזרם הדם. רק אם הם מזהים פולש זר (נגיף/חיידק), אז הם מפעילים מתקפה ובולעים אותו.</p>
+                    <div class="question-box">
+                        <label>❓ שאלה למעקב: מה יקרה אם תאי הדם הלבנים יתקפו ללא תנאי מזהה?</label>
+                        <textarea id="q5_science" rows="2" placeholder="כתבו את תשובתכם..." onchange="saveAnswer('q5_science')"></textarea>
+                    </div>
+                </div>
+
+                <!-- Math Station -->
+                <div class="station-card station-math">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-calculator"></i></div>
+                        <div class="station-title">🔴 תחנה 2: מעבדת מתמטיקה – "לוגיקה וסיבה"</div>
+                    </div>
+                    <div class="question-box">
+                        <label>השלימו את הפסוקים הלוגיים במבנה של <em>אם... אז...</em>:</label>
+                        <label style="margin-top: 8px;">1. אם יורד גשם בחוץ, אז:</label>
+                        <input type="text" id="q5_math1" placeholder="תשובה..." onchange="saveAnswer('q5_math1')">
+                        <label style="margin-top: 8px;">2. אם מספר מסתיים בספרה 0, אז הוא מתחלק ב-:</label>
+                        <input type="text" id="q5_math2" placeholder="באיזה מספרים?" onchange="saveAnswer('q5_math2')">
+                        <label style="margin-top: 8px;">3. אם הזווית קטנה מ-90°, אז היא נקראת זווית:</label>
+                        <input type="text" id="q5_math3" placeholder="איזה זווית?" onchange="saveAnswer('q5_math3')">
+                    </div>
+                </div>
+
+                <!-- Code Station -->
+                <div class="station-card station-code">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="station-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית – "תאי דם נגד חיידקים"</div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div class="did-you-know-text">
+                            <h5>💡 הידעת?</h5>
+                            <p>תהליך שבו תא דם לבן "בולע" חיידק נקרא פאגוציטוזה (Phagocytosis). תאי הדם הלבנים משנים צורה ועוטפים את החיידק עד להשמדתו!</p>
+                        </div>
+                    </div>
+
+                    <div style="font-weight: 700; margin-bottom: 5px;">🧩 קוד התנאי וחיישן המגע:</div>
+                    <div class="scratch-code-area">
+                        <div class="scratch-block block-events">כאשר לוחצים על דגל ירוק</div><br>
+                        <div class="scratch-block block-looks">הצג</div>
+                        <div class="block-stack">
+                            <div class="scratch-block block-control">לעולם</div>
+                            <div class="block-stack">
+                                <div class="scratch-block block-control">אם <span class="scratch-block block-sensing">נוגע ב- <span class="block-input">תא דם לבן</span>?</span> אז</div>
+                                <div class="block-stack">
+                                    <div class="scratch-block block-sound">נגן צליל <span class="block-input">Bite</span></div>
+                                    <div class="scratch-block block-looks">הסתר</div>
+                                    <div class="scratch-block block-control">חכה <span class="block-input">3</span> שניות</div>
+                                    <div class="scratch-block block-motion">קפוץ אל מיקום אקראי</div>
+                                    <div class="scratch-block block-looks">הצג</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Interactive Demo Game -->
+                    <div class="canvas-container">
+                        <div class="canvas-title">
+                            <span>🎮 משחק חיסוני: הזז/י את תא הדם הלבן בעכבר לבליעת החיידקים</span>
+                            <span style="color: #10B981; font-weight: bold;">חיידקים שחוסלו: <span id="eatenCount">0</span></span>
+                        </div>
+                        <canvas id="canvas5" width="500" height="240"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn-action" onclick="resetImmuneGame()"><i class="fa-solid fa-rotate-right"></i> משחק חדש</button>
+                        </div>
+                    </div>
+
+                    <!-- Enrichment Challenge -->
+                    <div class="enrichment-box">
+                        <div class="enrichment-header" onclick="toggleEnrichment(5)">
+                            <span>⭐ אתגר העשרה: ספירת ניקוד והודעת ניצחון</span>
+                            <i class="fa-solid fa-chevron-down" id="enrichIcon5"></i>
+                        </div>
+                        <div class="enrichment-content" id="enrichContent5">
+                            <p>כשהמשתנה "חיידקים שחוסלו" מגיע ל-5, הדמות מודיעה: "הגוף מוגן!".</p>
+                            <div class="scratch-code-area">
+                                <div class="scratch-block block-control">אם <span class="scratch-block block-operators"><span class="block-input">חיידקים שחוסלו</span> = <span class="block-input">5</span></span> אז</div>
+                                <div class="block-stack">
+                                    <div class="scratch-block block-looks">אמור <span class="block-input">הגוף מוגן!</span> למשך <span class="block-input">2</span> שניות</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LESSON 6 ================= -->
+        <div class="lesson-container" id="lesson6">
+            <div class="lesson-header">
+                <div class="lesson-title-box">
+                    <h2>🧠 שיעור 6: המוח שולח פקודות</h2>
+                    <div class="lesson-goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        מטרה: חקירת זמן תגובה במערכת העצבים, ותכנות תקשורת בין דמויות בסקראץ' באמצעות שידור וקליטת מסרים (Broadcasting).
+                    </div>
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <!-- Science Station -->
+                <div class="station-card station-science">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="station-title">🟢 תחנה 1: מעבדת מדעים – "מרכז הבקרה"</div>
+                    </div>
+                    <p>המוח שולח אותות חשמליים דרך מערכת העצבים אל השרירים. האותות הללו לוקחים שברירי שנייה הנקראים <strong>זמן תגובה</strong>.</p>
+                </div>
+
+                <!-- Math Station -->
+                <div class="station-card station-math">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="station-title">🔴 תחנה 2: מעבדת מתמטיקה – "מדידת זמן תגובה"</div>
+                    </div>
+                    <p>ניסוי הסרגל: תלמיד א' משחרר סרגל של 30 ס"מ במפתיע, תלמיד ב' תופס אותו מהר ככל האפשר.</p>
+                    <div class="question-box">
+                        <label>📏 באיזה סנטימטר נתפס הסרגל?</label>
+                        <input type="number" id="q6_math" placeholder="למשל: 12 ס''מ" onchange="saveAnswer('q6_math')">
+                        <div style="font-size: 0.85rem; color: #475569; margin-top: 5px;">
+                            💡 ככל שהמספר בס"מ קטן יותר $\leftarrow$ זמן התגובה מהיר יותר!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Station -->
+                <div class="station-card station-code">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="station-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית – "שידור וקליטת מסרים"</div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div class="did-you-know-text">
+                            <h5>💡 הידעת?</h5>
+                            <p>האותות החשמליים בעצבים מהמוח לאיברים נעים במהירות מדהימה של כ-400 קמ"ש! (מהר יותר ממכונית מרוץ של פורמולה 1!).</p>
+                        </div>
+                    </div>
+
+                    <div style="font-weight: 700; margin-bottom: 5px;">🧩 שידור מסר בסקראץ':</div>
+                    <div class="scratch-code-area">
+                        <strong>קוד לדמות המוח (המשדר):</strong><br>
+                        <div class="scratch-block block-events">כאשר נלחץ על דמות זו</div><br>
+                        <div class="scratch-block block-events">שדר מסר <span class="block-input">תפעם!</span></div>
+                        <br><br>
+                        <strong>קוד לדמות הלב (הקולט):</strong><br>
+                        <div class="scratch-block block-events">כאשר מתקבל מסר <span class="block-input">תפעם!</span></div><br>
+                        <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">20</span></div><br>
+                        <div class="scratch-block block-control">חכה <span class="block-input">0.2</span> שניות</div><br>
+                        <div class="scratch-block block-looks">שנה גודל ב- <span class="block-input">-20</span></div>
+                    </div>
+
+                    <!-- Canvas Interactive Demo -->
+                    <div class="canvas-container">
+                        <div class="canvas-title">
+                            <span>🖥️ הדמיית שידור מסר מהמוח ללב ולעין</span>
+                            <span id="broadcastStatus" style="color: #FBBF24;">לחץ על המוח לשידור מסר!</span>
+                        </div>
+                        <canvas id="canvas6" width="500" height="220"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn-action" onclick="broadcastBrainSignal()"><i class="fa-solid fa-tower-cell"></i> לחץ על המוח! (שדר מסר)</button>
+                        </div>
+                    </div>
+
+                    <!-- Enrichment Challenge -->
+                    <div class="enrichment-box">
+                        <div class="enrichment-header" onclick="toggleEnrichment(6)">
+                            <span>⭐ אתגר העשרה: מסר מצמוץ לעין</span>
+                            <i class="fa-solid fa-chevron-down" id="enrichIcon6"></i>
+                        </div>
+                        <div class="enrichment-content" id="enrichContent6">
+                            <div class="scratch-code-area">
+                                <div class="scratch-block block-events">כאשר מתקבל מסר <span class="block-input">מצמץ!</span></div><br>
+                                <div class="scratch-block block-looks">החלף תלבושת ל- <span class="block-input">עין סגורה</span></div><br>
+                                <div class="scratch-block block-control">חכה <span class="block-input">0.2</span> שניות</div><br>
+                                <div class="scratch-block block-looks">החלף תלבושת ל- <span class="block-input">עין פתוחה</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LESSON 7 ================= -->
+        <div class="lesson-container" id="lesson7">
+            <div class="lesson-header">
+                <div class="lesson-title-box">
+                    <h2>🌾 שיעור 7 (חג הסוכות): מסיק האתרוגים</h2>
+                    <div class="lesson-goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        מטרה: חקירת כוח הכובד, היכרות עם מפת הצירים (X, Y) של הסקראץ', ופיתוח משחק תפיסת אתרוגים בסל.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <!-- Science Station -->
+                <div class="station-card station-science">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                        <div class="station-title">🟢 תחנה 1: מעבדת מדעים – "כוח הכובד והאתרוג"</div>
+                    </div>
+                    <p>החזיקו אתרוג (או כדור) באוויר ושחררו אותו.</p>
+                    <div class="question-box">
+                        <label>❓ שאלה למעקב: איזה כוח גורם לאתרוג ליפול למטה ולא לצוף באוויר?</label>
+                        <textarea id="q7_science" rows="2" placeholder="כתבו את תשובתכם..." onchange="saveAnswer('q7_science')"></textarea>
+                    </div>
+                </div>
+
+                <!-- Math Station -->
+                <div class="station-card station-math">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="station-title">🔴 תחנה 2: מעבדת מתמטיקה – "מפת הצירים של הסוכה"</div>
+                    </div>
+                    <ul class="task-list">
+                        <li><strong>ציר X:</strong> נע ימינה (+240) ושמאלה (-240).</li>
+                        <li><strong>ציר Y:</strong> נע למעלה (+180) ולמטה (-180).</li>
+                    </ul>
+                    <div class="question-box">
+                        <label>📐 משימה: אם אתרוג בצמרת העץ ב-Y = 180, וכשהוא נופל לרצפה Y יורד ל- (-180). מה סה"כ המרחק שהוא עובר בצעדים?</label>
+                        <input type="number" id="q7_math" placeholder="כמה צעדים בסה''כ?" onchange="saveAnswer('q7_math')">
+                    </div>
+                </div>
+
+                <!-- Code Station -->
+                <div class="station-card station-code">
+                    <div class="station-header">
+                        <div class="station-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="station-title">🟦 תחנה 3: מעבדת קוד וחשיבה מחשובית – "תפוס את האתרוג בסוכה!"</div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div class="did-you-know-text">
+                            <h5>💡 הידעת?</h5>
+                            <p>האתרוג הוא הפרי הרגיש ביותר. אם הפיטם נשבר בנפילה - הוא נפסל! חקלאים אוספים את האתרוגים בזהירות מרבית ישר לתוך סלים מרופדים.</p>
+                        </div>
+                    </div>
+
+                    <div style="font-weight: 700; margin-bottom: 5px;">🧩 קוד הנפילה בציר Y ושיגור מחדש:</div>
+                    <div class="scratch-code-area">
+                        <div class="scratch-block block-events">כאשר לוחצים על דגל ירוק</div><br>
+                        <div class="scratch-block block-variables">קבע <span class="block-input">אתרוגים בסל</span> ל- <span class="block-input">0</span></div>
+                        <div class="block-stack">
+                            <div class="scratch-block block-control">לעולם</div>
+                            <div class="block-stack">
+                                <div class="scratch-block block-motion">שנה את y ב- <span class="block-input">-7</span></div>
+                                <div class="scratch-block block-control">אם <span class="scratch-block block-sensing">נוגע ב- <span class="block-input">סל</span>?</span> אז</div>
+                                <div class="block-stack">
+                                    <div class="scratch-block block-variables">שנה <span class="block-input">אתרוגים בסל</span> ב- <span class="block-input">1</span></div>
+                                    <div class="scratch-block block-motion">קפוץ אל x: <span class="block-input">אקראי</span> y: <span class="block-input">180</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Interactive Demo Game -->
+                    <div class="canvas-container">
+                        <div class="canvas-title">
+                            <span>🎮 משחק תפיסת אתרוגים בסוכה (הזז/י את העכבר להנעת הסל)</span>
+                            <span style="color: #F59E0B; font-weight: bold;">אתרוגים בסל: <span id="etrogScore">0</span></span>
+                        </div>
+                        <canvas id="canvas7" width="500" height="240"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn-action" onclick="resetEtrogGame()"><i class="fa-solid fa-play"></i> התחל משחק חדש</button>
+                        </div>
+                    </div>
+
+                    <!-- Enrichment Challenge -->
+                    <div class="enrichment-box">
+                        <div class="enrichment-header" onclick="toggleEnrichment(7)">
+                            <span>⭐ אתגר העשרה: אתרוג פסול שמוריד נקודה</span>
+                            <i class="fa-solid fa-chevron-down" id="enrichIcon7"></i>
+                        </div>
+                        <div class="enrichment-content" id="enrichContent7">
+                            <div class="scratch-code-area">
+                                <div class="scratch-block block-variables">שנה <span class="block-input">אתרוגים בסל</span> ב- <span class="block-input">-1</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LESSON 8 (FINAL PROJECT) ================= -->
+        <div class="lesson-container" id="lesson8">
+            <div class="lesson-header">
+                <div class="lesson-title-box">
+                    <h2>🏆 פרויקט סיום: סימולטור גוף האדם המשולב</h2>
+                    <div class="lesson-goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        מטרה: איחוד כל מושגי ה-STEM שנלמדו (מפרקים, דופק, עורקים, תאי דם ומסרים) ליצירת סימולטור אינטראקטיבי שלם וביצוע Debugging.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stations-grid">
+                <div class="station-card station-code">
+                    <div class="station-header">
+                        <div class="station-icon" style="background: linear-gradient(135deg, #F59E0B, #D97706);"><i class="fa-solid fa-trophy"></i></div>
+                        <div class="station-title">🧩 משימת העל – הסימולטור המלא</div>
+                    </div>
+
+                    <div class="did-you-know">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div class="did-you-know-text">
+                            <h5>💡 הידעת?</h5>
+                            <p>סטודנטים לרפואה ולטיס אינם מתחילים את ניסיונם על בני אדם או מטוסים אמיתיים! הם מתאמנים על סימולטורים מורכבים המדמים כל תרחיש במחשב.</p>
+                        </div>
+                    </div>
+
+                    <div style="font-weight: 700; margin-bottom: 8px;">🐛 איתור שגיאות קוד (Debugging):</div>
+                    <p style="margin-bottom: 15px;">נסו "לשבור" את הסימולטור של החברים (לחצו מהר מדי, בדקו ניקוד שלילי) ועזרו לתקן את הבאגים בקוד!</p>
+
+                    <!-- Main Full Integrated Canvas Simulator -->
+                    <div class="canvas-container">
+                        <div class="canvas-title">
+                            <span>🖥️ סימולטור גוף האדם האינטראקטיבי המשולב</span>
+                            <span id="simStatusText" style="color: #60A5FA; font-weight: bold;">מצב: תקין (מנוחה)</span>
+                        </div>
+                        <canvas id="canvas8" width="600" height="320"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn-action" onclick="simTriggerEffort()"><i class="fa-solid fa-bolt"></i> מצב מאמץ גופני</button>
+                            <button class="btn-action" style="background: #DC2626;" onclick="simTriggerEmergency()"><i class="fa-solid fa-triangle-exclamation"></i> מצב חירום / מחלה!</button>
+                            <button class="btn-action btn-secondary" onclick="simReset()"><i class="fa-solid fa-rotate"></i> איפוס סימולטור</button>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn-action" style="background: #10B981; font-size: 1.2rem; padding: 15px 30px; margin: 0 auto;" onclick="openCertificate()">
+                            <i class="fa-solid fa-award"></i> סיימתי את היחידה! הנפק תעודת סיום 🎉
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>מעבדת ה-STEM: המכונה המופלאה והקוד | פותח עבור כיתה ד' | תכנון תוכנית הלימודים בחשיבה מחשובית וקוד</p>
+        </footer>
+
+    </div>
+
+    <!-- Certificate Modal -->
+    <div class="modal-overlay" id="certModal">
+        <div class="certificate-card">
+            <div style="font-size: 3rem; color: #F59E0B; margin-bottom: 5px;"><i class="fa-solid fa-crown"></i></div>
+            <div class="certificate-title">תעודת הצטיינות ב-STEM</div>
+            <p style="font-size: 1.1rem; color: #475569;">כל הכבוד! סיימת בהצלחה את יחידת הלימוד המשולבת</p>
+            <div style="font-weight: 700; font-size: 1.3rem; margin-top: 10px;">"המכונה המופלאה והקוד"</div>
+            
+            <div class="certificate-name" id="certStudentName">ישראל ישראלי</div>
+            
+            <p style="font-size: 1rem; color: #334155; margin-top: 10px;">
+                כיתה: <strong id="certClass">ד'</strong> | תפקיד במעבדה: <strong id="certRole">מהנדס/ת STEM</strong>
+            </p>
+
+            <div style="margin-top: 25px; display: flex; justify-content: space-around; font-size: 0.9rem; color: #64748B;">
+                <div>🔬 חוקר/ת מדעים</div>
+                <div>🔴 מתמטיקאי/ת צעיר/ה</div>
+                <div>🟦 מתכנת/ת סקראץ'</div>
+            </div>
+
+            <div style="margin-top: 30px; display: flex; gap: 10px; justify-content: center;">
+                <button class="btn-action" onclick="window.print()"><i class="fa-solid fa-print"></i> הדפס תעודה</button>
+                <button class="btn-action btn-secondary" onclick="closeCert()"><i class="fa-solid fa-xmark"></i> סגור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web Audio API Synthesizer & Canvas Interactive Scripts -->
+    <script>
+        // Web Audio API Sound Effects
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playSound(freq, type, duration) {
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e){}
+        }
+
+        function playHeartSound() {
+            playSound(120, 'sine', 0.15);
+            setTimeout(() => playSound(80, 'sine', 0.2), 150);
+        }
+
+        function playPopSound() {
+            playSound(400, 'triangle', 0.1);
+        }
+
+        // State & LocalStorage
+        let currentLesson = 1;
+        let answers = {};
+
+        window.onload = function() {
+            loadUserData();
+            initCanvas1();
+            initCanvas2();
+            initCanvas3();
+            initCanvas4();
+            initCanvas5();
+            initCanvas6();
+            initCanvas7();
+            initCanvas8();
+            updateProgress();
+        };
+
+        function updateProfile() {
+            const name = document.getElementById('studentName').value;
+            const cls = document.getElementById('studentClass').value;
+            const role = document.getElementById('studentRole').value;
+            localStorage.setItem('stem_name', name);
+            localStorage.setItem('stem_class', cls);
+            localStorage.setItem('stem_role', role);
+            updateProgress();
+        }
+
+        function loadUserData() {
+            if (localStorage.getItem('stem_name')) document.getElementById('studentName').value = localStorage.getItem('stem_name');
+            if (localStorage.getItem('stem_class')) document.getElementById('studentClass').value = localStorage.getItem('stem_class');
+            if (localStorage.getItem('stem_role')) document.getElementById('studentRole').value = localStorage.getItem('stem_role');
+            
+            // Load saved input answers
+            document.querySelectorAll('input, textarea').forEach(el => {
+                if (el.id && localStorage.getItem('ans_' + el.id)) {
+                    el.value = localStorage.getItem('ans_' + el.id);
+                }
+            });
+        }
+
+        function saveAnswer(id) {
+            const val = document.getElementById(id).value;
+            localStorage.setItem('ans_' + id, val);
+            updateProgress();
+        }
+
+        function updateProgress() {
+            let filled = 0;
+            let total = 10;
+            const inputs = ['q1_science', 'q1_math1', 'q2_science', 'q2_math_beats', 'q3_science', 'q4_science', 'q5_science', 'q6_math', 'q7_science'];
+            inputs.forEach(id => {
+                if (localStorage.getItem('ans_' + id) && localStorage.getItem('ans_' + id).trim() !== '') {
+                    filled++;
+                }
+            });
+            if (document.getElementById('studentName').value.trim() !== '') filled++;
+
+            const pct = Math.min(100, Math.round((filled / total) * 100));
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressText').innerText = pct + '%';
+
+            // Mark badges
+            for(let i=1; i<=8; i++) {
+                const badge = document.getElementById('badge' + i);
+                if (pct > (i * 12)) {
+                    badge.parentElement.classList.add('completed');
+                }
+            }
+        }
+
+        function switchLesson(num) {
+            currentLesson = num;
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === num - 1);
+            });
+            document.querySelectorAll('.lesson-container').forEach((c, idx) => {
+                c.classList.toggle('active', idx === num - 1);
+            });
+        }
+
+        function toggleEnrichment(num) {
+            const content = document.getElementById('enrichContent' + num);
+            const icon = document.getElementById('enrichIcon' + num);
+            content.classList.toggle('show');
+            icon.classList.toggle('fa-chevron-up');
+        }
+
+        /* Math Calculator Lesson 2 */
+        function calcPulse() {
+            const beats = parseFloat(document.getElementById('q2_math_beats').value);
+            if (!isNaN(beats)) {
+                const res = beats * 6;
+                document.getElementById('q2_math_result').value = res;
+                saveAnswer('q2_math_beats');
+            }
+        }
+
+        /* ================= CANVAS SIMULATORS ================= */
+
+        // Canvas 1: Arm Angle Pivot
+        let armAngle = 0;
+        function initCanvas1() {
+            drawArm();
+        }
+        function rotateArm(deg) {
+            armAngle = Math.max(-80, Math.min(0, armAngle + deg));
+            document.getElementById('armAngleText').innerText = `זווית נוכחית: ${Math.abs(armAngle)}°`;
+            drawArm();
+            playPopSound();
+        }
+        function resetArm() {
+            armAngle = 0;
+            document.getElementById('armAngleText').innerText = `זווית נוכחית: 0°`;
+            drawArm();
+        }
+        function drawArm() {
+            const cvs = document.getElementById('canvas1');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+            // Draw Upper Arm (Fixed)
+            ctx.fillStyle = '#3B82F6';
+            ctx.fillRect(100, 100, 120, 24);
+            ctx.fillStyle = 'white';
+            ctx.font = '12px Rubik';
+            ctx.fillText('זרוע (קבועה)', 120, 116);
+
+            // Draw Pivot Point (Elbow)
+            ctx.save();
+            ctx.translate(220, 112); // Pivot origin
+
+            // Draw Biceps Muscle Rubber Band
+            ctx.beginPath();
+            ctx.strokeStyle = '#EF4444';
+            ctx.lineWidth = Math.max(4, 12 + armAngle/6);
+            ctx.moveTo(-60, -10);
+            const endX = Math.cos(armAngle * Math.PI / 180) * 60;
+            const endY = Math.sin(armAngle * Math.PI / 180) * 60;
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+
+            // Rotate Forearm
+            ctx.rotate(armAngle * Math.PI / 180);
+            ctx.fillStyle = '#60A5FA';
+            ctx.fillRect(0, -12, 130, 24);
+            ctx.fillStyle = 'black';
+            ctx.fillText('אמה (אקטיבית)', 20, 4);
+
+            ctx.restore();
+
+            // Pivot Circle Indicator
+            ctx.beginPath();
+            ctx.arc(220, 112, 10, 0, Math.PI * 2);
+            ctx.fillStyle = '#F59E0B';
+            ctx.fill();
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = 'white';
+            ctx.fillText('ציר Pivot', 195, 140);
+        }
+
+        // Canvas 2: Beating Heart
+        let heartTimer = null;
+        let heartScale = 1;
+        let heartGrowing = true;
+        function initCanvas2() {
+            drawHeart();
+        }
+        function toggleHeartBeat() {
+            if (heartTimer) {
+                clearInterval(heartTimer);
+                heartTimer = null;
+            } else {
+                heartTimer = setInterval(() => {
+                    if (heartGrowing) {
+                        heartScale = 1.25;
+                        playHeartSound();
+                    } else {
+                        heartScale = 1.0;
+                    }
+                    heartGrowing = !heartGrowing;
+                    drawHeart();
+                }, 400);
+            }
+        }
+        function drawHeart() {
+            const cvs = document.getElementById('canvas2');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+            ctx.save();
+            ctx.translate(cvs.width / 2, cvs.height / 2);
+            ctx.scale(heartScale, heartScale);
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-40, -40, -80, 10, 0, 70);
+            ctx.bezierCurveTo(80, 10, 40, -40, 0, 0);
+            ctx.fillStyle = '#EC4899';
+            ctx.fill();
+            ctx.strokeStyle = '#BE185D';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // Canvas 3: Blood Vessel Maze
+        let cellPos = { x: 50, y: 70 };
+        function initCanvas3() {
+            drawBloodMaze();
+        }
+        function runBloodCell() {
+            cellPos = { x: 50, y: 70 };
+            let step = 0;
+            const interval = setInterval(() => {
+                if (step < 15) {
+                    cellPos.x += 15;
+                } else if (step < 25) {
+                    cellPos.y += 12;
+                } else {
+                    clearInterval(interval);
+                    document.getElementById('mazeStatus').innerText = 'מצב: הגיעה ליעד בהצלחה!';
+                }
+                step++;
+                drawBloodMaze();
+                playPopSound();
+            }, 100);
+        }
+        function resetBloodCell() {
+            cellPos = { x: 50, y: 70 };
+            document.getElementById('mazeStatus').innerText = 'מצב: מוכן להזנקה';
+            drawBloodMaze();
+        }
+        function drawBloodMaze() {
+            const cvs = document.getElementById('canvas3');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+            // Draw Vessel Path (L shape)
+            ctx.fillStyle = '#991B1B';
+            ctx.fillRect(30, 40, 260, 60);
+            ctx.fillRect(230, 40, 60, 150);
+
+            // Walls
+            ctx.strokeStyle = 'black';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(30, 40, 260, 60);
+            ctx.strokeRect(230, 40, 60, 150);
+
+            // Red Blood Cell
+            ctx.beginPath();
+            ctx.arc(cellPos.x, cellPos.y, 16, 0, Math.PI * 2);
+            ctx.fillStyle = '#EF4444';
+            ctx.fill();
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        }
+
+        // Canvas 4: Pulse Variable & Effort
+        let pulseCount = 0;
+        let effortSpeed = 600;
+        let pulseInterval = null;
+        function initCanvas4() {
+            drawPulseMonitor();
+            startPulseLoop();
+        }
+        function startPulseLoop() {
+            if(pulseInterval) clearInterval(pulseInterval);
+            pulseInterval = setInterval(() => {
+                pulseCount++;
+                document.getElementById('pulseVarValue').innerText = pulseCount;
+                playHeartSound();
+                drawPulseMonitor();
+            }, effortSpeed);
+        }
+        function triggerEffort() {
+            effortSpeed = 200;
+            startPulseLoop();
+            setTimeout(() => {
+                effortSpeed = 600;
+                startPulseLoop();
+            }, 4000);
+        }
+        function resetPulseVar() {
+            pulseCount = 0;
+            document.getElementById('pulseVarValue').innerText = 0;
+            drawPulseMonitor();
+        }
+        function drawPulseMonitor() {
+            const cvs = document.getElementById('canvas4');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+            // Monitor Graph
+            ctx.strokeStyle = '#22C55E';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, 100);
+            for(let x=0; x<cvs.width; x+=40) {
+                ctx.lineTo(x + 10, 100);
+                ctx.lineTo(x + 20, 40);
+                ctx.lineTo(x + 30, 160);
+                ctx.lineTo(x + 40, 100);
+            }
+            ctx.stroke();
+        }
+
+        // Canvas 5: Immune Game
+        let eaten = 0;
+        let whiteCell = { x: 250, y: 120 };
+        let bacteria = [
+            { x: 80, y: 60, active: true },
+            { x: 400, y: 80, active: true },
+            { x: 150, y: 180, active: true },
+            { x: 350, y: 190, active: true },
+            { x: 250, y: 50, active: true }
+        ];
+        function initCanvas5() {
+            const cvs = document.getElementById('canvas5');
+            cvs.addEventListener('mousemove', (e) => {
+                const rect = cvs.getBoundingClientRect();
+                whiteCell.x = e.clientX - rect.left;
+                whiteCell.y = e.clientY - rect.top;
+                checkImmuneCollision();
+                drawImmuneGame();
+            });
+            drawImmuneGame();
+        }
+        function checkImmuneCollision() {
+            bacteria.forEach(b => {
+                if (b.active) {
+                    const dist = Math.hypot(whiteCell.x - b.x, whiteCell.y - b.y);
+                    if (dist < 30) {
+                        b.active = false;
+                        eaten++;
+                        document.getElementById('eatenCount').innerText = eaten;
+                        playPopSound();
+                    }
+                }
+            });
+        }
+        function resetImmuneGame() {
+            eaten = 0;
+            document.getElementById('eatenCount').innerText = 0;
+            bacteria.forEach(b => b.active = true);
+            drawImmuneGame();
+        }
+        function drawImmuneGame() {
+            const cvs = document.getElementById('canvas5');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+            // Bacteria
+            bacteria.forEach(b => {
+                if (b.active) {
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, 14, 0, Math.PI * 2);
+                    ctx.fillStyle = '#22C55E';
+                    ctx.fill();
+                    ctx.fillStyle = 'black';
+                    ctx.font = '10px Rubik';
+                    ctx.fillText('חיידק', b.x - 12, b.y + 3);
+                }
+            });
+
+            // White Blood Cell
+            ctx.beginPath();
+            ctx.arc(whiteCell.x, whiteCell.y, 22, 0, Math.PI * 2);
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fill();
+            ctx.strokeStyle = '#38BDF8';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            ctx.fillStyle = '#0284C7';
+            ctx.font = '10px Rubik';
+            ctx.fillText('תא לבן', whiteCell.x - 14, whiteCell.y + 3);
+        }
+
+        // Canvas 6: Brain Broadcasting
+        let eyeOpen = true;
+        let heartPulseAnim = false;
+        function initCanvas6() {
+            drawBrainScene();
+        }
+        function broadcastBrainSignal() {
+            document.getElementById('broadcastStatus').innerText = 'מסר נשלח: תפעם! + מצמץ!';
+            heartPulseAnim = true;
+            eyeOpen = false;
+            drawBrainScene();
+            playPopSound();
+
+            setTimeout(() => {
+                heartPulseAnim = false;
+                eyeOpen = true;
+                document.getElementById('broadcastStatus').innerText = 'המסר התקבל בהצלחה!';
+                drawBrainScene();
+            }, 400);
+        }
+        function drawBrainScene() {
+            const cvs = document.getElementById('canvas6');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+            // Brain (Sender)
+            ctx.fillStyle = '#EC4899';
+            ctx.beginPath();
+            ctx.arc(100, 110, 40, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'white';
+            ctx.font = '14px Rubik';
+            ctx.fillText('מוח 🧠', 80, 115);
+
+            // Broadcast Waves
+            if(heartPulseAnim) {
+                ctx.strokeStyle = '#F59E0B';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(100, 110, 60, -0.5, 0.5);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(100, 110, 80, -0.5, 0.5);
+                ctx.stroke();
+            }
+
+            // Heart Receiver
+            ctx.save();
+            ctx.translate(280, 110);
+            if(heartPulseAnim) ctx.scale(1.3, 1.3);
+            ctx.beginPath();
+            ctx.arc(0, 0, 30, 0, Math.PI * 2);
+            ctx.fillStyle = '#EF4444';
+            ctx.fill();
+            ctx.fillStyle = 'white';
+            ctx.font = '12px Rubik';
+            ctx.fillText('לב 💓', -15, 5);
+            ctx.restore();
+
+            // Eye Receiver
+            ctx.fillStyle = '#38BDF8';
+            ctx.beginPath();
+            ctx.ellipse(420, 110, 35, eyeOpen ? 20 : 3, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'black';
+            ctx.fillText(eyeOpen ? 'עין פתוחה 👁️' : 'מצמוץ! 🙈', 380, eyeOpen ? 150 : 130);
+        }
+
+        // Canvas 7: Etrog Catching Game
+        let basketX = 220;
+        let etrogPos = { x: 200, y: 10 };
+        let etrogScore = 0;
+        function initCanvas7() {
+            const cvs = document.getElementById('canvas7');
+            cvs.addEventListener('mousemove', (e) => {
+                const rect = cvs.getBoundingClientRect();
+                basketX = e.clientX - rect.left - 40;
+            });
+            setInterval(() => {
+                etrogPos.y += 5;
+                if (etrogPos.y > 190) {
+                    // Check catch
+                    if (etrogPos.x > basketX && etrogPos.x < basketX + 80) {
+                        etrogScore++;
+                        document.getElementById('etrogScore').innerText = etrogScore;
+                        playPopSound();
+                    }
+                     etrogPos.y = 10;
+                     etrogPos.x = Math.random() * 400 + 30;
+                }
+                drawEtrogGame();
+            }, 30);
+        }
+        function resetEtrogGame() {
+            etrogScore = 0;
+            document.getElementById('etrogScore').innerText = 0;
+            etrogPos = { x: 200, y: 10 };
+        }
+        function drawEtrogGame() {
+            const cvs = document.getElementById('canvas7');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+            // Etrog
+            ctx.fillStyle = '#FACC15';
+            ctx.beginPath();
+            ctx.ellipse(etrogPos.x, etrogPos.y, 14, 20, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#854D0E';
+            ctx.fillRect(etrogPos.x - 2, etrogPos.y - 24, 4, 6); // Pitam
+
+            // Basket
+            ctx.fillStyle = '#B45309';
+            ctx.fillRect(basketX, 200, 80, 30);
+            ctx.fillStyle = 'white';
+            ctx.font = '12px Rubik';
+            ctx.fillText('סל אתרוגים', basketX + 10, 220);
+        }
+
+        // Canvas 8: Integrated Body Simulator
+        let simMode = 'normal';
+        function initCanvas8() {
+            drawIntegratedSimulator();
+        }
+        function simTriggerEffort() {
+            simMode = 'effort';
+            document.getElementById('simStatusText').innerText = 'מצב: מאמץ גופני גבוה (דופק מואץ)';
+            drawIntegratedSimulator();
+            playHeartSound();
+        }
+        function simTriggerEmergency() {
+            simMode = 'emergency';
+            document.getElementById('simStatusText').innerText = 'מצב: חרום / זיהום חיידקי!';
+            drawIntegratedSimulator();
+        }
+        function simReset() {
+            simMode = 'normal';
+            document.getElementById('simStatusText').innerText = 'מצב: תקין (מנוחה)';
+            drawIntegratedSimulator();
+        }
+        function drawIntegratedSimulator() {
+            const cvs = document.getElementById('canvas8');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+            // Body Outline
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(150, 20, 300, 280);
+
+            // Brain
+            ctx.fillStyle = '#EC4899';
+            ctx.beginPath();
+            ctx.arc(300, 60, 25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'white';
+            ctx.font = '11px Rubik';
+            ctx.fillText('מוח', 290, 64);
+
+            // Heart
+            ctx.fillStyle = simMode === 'emergency' ? '#DC2626' : (simMode === 'effort' ? '#F59E0B' : '#EF4444');
+            ctx.beginPath();
+            ctx.arc(300, 140, simMode === 'effort' ? 32 : 25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'white';
+            ctx.fillText('לב', 294, 144);
+
+            // Immune Cells or Bacteria
+            if(simMode === 'emergency') {
+                for(let i=0; i<6; i++) {
+                    ctx.fillStyle = '#22C55E';
+                    ctx.beginPath();
+                    ctx.arc(200 + i*35, 220, 10, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else {
+                ctx.fillStyle = '#38BDF8';
+                ctx.beginPath();
+                ctx.arc(260, 220, 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.fillText('תא לבן', 246, 224);
+            }
+        }
+
+        /* Certificate Modal Controls */
+        function openCertificate() {
+            const name = document.getElementById('studentName').value || 'תלמיד/ה מצטיין/ת';
+            const cls = document.getElementById('studentClass').value;
+            const role = document.getElementById('studentRole').value;
+
+            document.getElementById('certStudentName').innerText = name;
+            document.getElementById('certClass').innerText = cls;
+            document.getElementById('certRole').innerText = role;
+
+            document.getElementById('certModal').style.display = 'flex';
+        }
+
+        function closeCert() {
+            document.getElementById('certModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+```eof
+
+הרגע יצרתי עבורך את האתר הלימודי האינטראקטיבי והמקיף ביותר עבור יחידת הלימוד **"מעבדת ה-STEM: המכונה המופלאה והקוד"** לכיתה ד'!
+
+### מה מיוחד באתר שנבנה?
+1. **עיצוב מותאם לכיתה ד' ובלוקי סקראץ' אותנטיים**: הבלוקים מעוצבים בדיוק בצבעים הרשמיים של Scratch 3.0 (אירועים, תנועה, בקרה, משתנים, חיישנים וכו') עם מראה פאזל ויזואלי.
+2. **כל 7 השיעורים + פרויקט הסיום**: מיוצגים בכרטיסיות נגישות עם שמירת תשובות אוטומטית במד ההתקדמות האישי.
+3. **סימולטורים חיים ב-Canvas לכל שיעור**:
+   - **שיעור 1**: סיבוב המרפק הביוני סביב נקודת הציר $Pivot$ בזוויות משתנות.
+   - **שיעור 2**: סימולטור לב פועם ואקטיבי עם אפשרות להשמעת צליל דופק.
+   - **שיעור 3**: מבוך עורק $L$ להרצת כדורית הדם ברצף פקודות ($Sequence$).
+   - **שיעור 4**: מוניטור דופק דינמי שמגיב ללחיצה על "אימון ריצה" ומעדכן משתנה.
+   - **שיעור 5**: משחק חיסוני שבו התלמיד מזיז תא דם לבן בעכבר ובולע חיידקים.
+   - **שיעור 6**: הדמיית שידור וקליטת מסרים מהמוח ללב ולעין.
+   - **שיעור 7**: משחק תפיסת אתרוגים בסל בסוכה לפי ציר $Y$ ו-$X$.
+   - **שיעור 8 (פרויקט סיום)**: סימולטור גוף מלא משולב הכולל מצבי חרום ומאמץ.
+4. **תעודת סיום אישית**: בלחיצה על כפתור הסיום מונפקת תעודת הצטיינות מעוצבת ומוכנה להדפסה!

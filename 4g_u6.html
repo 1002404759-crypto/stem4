@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מעבדת STEM - יחידה 6: Tinkercad Codeblocks</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            
+            /* צבעי הבלוקים ב-Tinkercad */
+            --b-shape: #2563eb;   /* כחול - צורות */
+            --b-modify: #8b5cf6;  /* סגול - שינוי והזזה */
+            --b-control: #f97316; /* כתום - לולאות ובקרה */
+            --b-math: #10b981;    /* ירוק - מתמטיקה */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+
+        /* ניווט שיעורים */
+        .lesson-nav {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .btn-lesson {
+            padding: 12px 20px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            color: #334155;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-lesson:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .btn-lesson.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        /* עמוד שיעור */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* מטרת השיעור */
+        .lesson-goal {
+            background-color: #eff6ff;
+            border-right: 5px solid #2563eb;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* תחנות לימוד */
+        .station {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .st-science { border-right: 6px solid #16a34a; }
+        .st-math { border-right: 6px solid #dc2626; }
+        .st-code { border-right: 6px solid #0284c7; }
+
+        .st-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* מדריך צעד אחר צעד */
+        .tinker-steps {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .tinker-steps ol {
+            margin: 0;
+            padding-right: 20px;
+        }
+
+        .tinker-steps li {
+            margin-bottom: 8px;
+        }
+
+        /* תצוגת בלוקים */
+        .block-container {
+            background: #0f172a;
+            padding: 16px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .block {
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            width: fit-content;
+        }
+
+        .b-shape { background: var(--b-shape); }
+        .b-modify { background: var(--b-modify); }
+        .b-control { background: var(--b-control); }
+        .b-math { background: var(--b-math); }
+
+        .indent-1 { margin-right: 24px; }
+
+        /* קופסאות "הידעת" והעשרה */
+        .did-you-know {
+            background: #fef3c7;
+            border-right: 4px solid #f59e0b;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        .enrichment-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        details summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #166534;
+            margin-top: 8px;
+        }
+
+        /* בדיקת תשובות */
+        .answer-box {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input {
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            width: 180px;
+        }
+
+        .btn-check {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .btn-check:hover { background: #15803d; }
+
+        .feedback { font-weight: bold; }
+        .correct { color: #16a34a; }
+        .incorrect { color: #dc2626; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🧊 יחידה 6: מידול ותכנות בתלת-ממד (Tinkercad Codeblocks)</h1>
+        <p>מעבדה אינטראקטיבית לתלמידי כיתה ד' - למידה שלב אחר שלב</p>
+    </header>
+
+    <!-- סרגל ניווט לשיעורים -->
+    <div class="lesson-nav">
+        <button class="btn-lesson active" onclick="setLesson('u6-l1')">שיעור 1: ציר Z ונפח</button>
+        <button class="btn-lesson" onclick="setLesson('u6-l2')">שיעור 2: סיבוב וזיוויות</button>
+        <button class="btn-lesson" onclick="setLesson('u6-l3')">שיעור 3: חורים וקיבוץ צורות</button>
+    </div>
+
+    <!-- תוכן השיעורים -->
+    <div id="content">
+
+        <!-- ==================== שיעור 1 ==================== -->
+        <div id="u6-l1" class="page active">
+            
+            <div class="lesson-goal">
+                <strong>🎯 מטרת השיעור:</strong> להבין את המשמעות של ציר הגובה (Z) בעולם התלת-ממד, וללמוד כיצד להרים ולהציב צורות אחת על השנייה באמצעות קוד.
+            </div>
+
+            <!-- חלק 1: מדעים -->
+            <div class="station st-science">
+                <div class="st-title">🟢 חלק 1: מעבדת מדעים - מדו-ממד לתלת-ממד</div>
+                <p>כאשר נצייר דף נייר שטוח, יש לו רוחב (X) וגובה (Y). אך כשאנחנו בונים קופסה אמיתית במציאות, איזה ציר מתווסף אליו שמעניק לו <strong>נפח</strong>?</p>
+                <div class="answer-box">
+                    <input type="text" id="ans_6_1_1" placeholder="שם הציר (אנגלית/עברית)">
+                    <button class="btn-check" onclick="checkText('ans_6_1_1', ['z', 'ז', 'עובי', 'עומק', 'גובה'], 'fb_6_1_1')">בדיקה</button>
+                    <span id="fb_6_1_1" class="feedback"></span>
+                </div>
+            </div>
+
+            <!-- חלק 2: מתמטיקה -->
+            <div class="station st-math">
+                <div class="st-title">🔴 חלק 2: מעבדת מתמטיקה - חישוב גובה Z</div>
+                <p>קובייה ראשונה בגובה 10 מ"מ מונחת על המשטח (Z=0). באיזה גובה Z נצטרך להציב קובייה שנייה כדי שתשב <strong>בדיוק מעל</strong> הקובייה הראשונה ולא בתוכה?</p>
+                <div class="answer-box">
+                    <input type="number" id="ans_6_1_2" placeholder="הקלד מספר במ"מ">
+                    <button class="btn-check" onclick="checkNum('ans_6_1_2', 10, 'fb_6_1_2')">בדיקה</button>
+                    <span id="fb_6_1_2" class="feedback"></span>
+                </div>
+            </div>
+
+            <!-- חלק 3: קוד ו-Tinkercad מפורט -->
+            <div class="station st-code">
+                <div class="st-title">🟦 חלק 3: מעבדת קוד - בניית מגדל ב-Tinkercad Codeblocks</div>
+                
+                <div class="tinker-steps">
+                    <strong>📍 איך מתחילים ואיפה לוחצים? (שלב אחרי שלב):</strong>
+                    <ol>
+                        <li>כנסו לאתר <strong>Tinkercad.com</strong> והתחברו לחשבון.</li>
+                        <li>בתפריט הצדדי מצאו ובלחצו על <strong>Codeblocks</strong> (סמל של בלוקים).</li>
+                        <li>לחצו על הכפתור הכחול <strong>Create New Codeblock</strong> (צור קוד-בלוק חדש).</li>
+                        <li>בתפריט הבלוקים משמאל, לחצו על הקטגוריה הכחולה <strong>Shapes (צורות)</strong> וגררו את הבלוק <strong>Create New Object</strong> למשטח העבודה.</li>
+                        <li>גררו בלוק <strong>Box (קובייה)</strong> מתוך הקטגוריה הכחולה וחברו אותו מתחת.</li>
+                        <li>לחצו על הקטגוריה הסגולה <strong>Modify (שינוי)</strong>, גררו בלוק <strong>Move (הזז)</strong> ושנו את ערך ציר <strong>Z ל-10</strong>.</li>
+                        <li>לחצו על כפתור ה-<strong>Play ▶️</strong> למעלה כדי לראות את הקובייה עולה!</li>
+                    </ol>
+                </div>
+
+                <strong>🧩 המבנה בבלוקים שלכם צריך להיראות כך:</strong>
+                <div class="block-container">
+                    <div class="block b-shape">צור אובייקט חדש [מגדל]</div>
+                    <div class="block b-shape">הוסף [קובייה] (X:20, Y:20, Z:10)</div>
+                    <div class="block b-modify">הזז ב- [ X: 0 , Y: 0 , Z: 10 ]</div>
+                </div>
+
+                <div class="did-you-know">
+                    <strong>💡 הידעת?</strong> מדפסות תלת-ממד (3D Printers) עובדות בדיוק בציר Z! הן שופכות חומר מומס שכבה אחר שכבה מלמטה למעלה עד שנוצר עצם שלם בעל נפח.
+                </div>
+
+                <div class="enrichment-box">
+                    <strong>🚀 אתגר העשרה:</strong>
+                    <p>איך נבנה מגדל מ-3 קוביות אחת על השנייה? מה יהיה הגובה ב-Z של הקובייה השלישית?</p>
+                    <details>
+                        <summary>💡 לחץ כאן לצפייה בפתרון האתגר</summary>
+                        <p>הקובייה הראשונה ב-Z=0, השנייה ב-Z=10, והקובייה השלישית צריכה להגיע לגובה של <strong>Z=20</strong>!</p>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== שיעור 2 ==================== -->
+        <div id="u6-l2" class="page">
+            
+            <div class="lesson-goal">
+                <strong>🎯 מטרת השיעור:</strong> ללמוד כיצד לסובב צורות במרחב בעזרת זווית מעלות, ולהשתמש בלולאות ליצירת דגמים מעגליים וסימטריים.
+            </div>
+
+            <!-- חלק 1: מדעים -->
+            <div class="station st-science">
+                <div class="st-title">🟢 חלק 1: מעבדת מדעים - סימטריה מעגלית בטבע</div>
+                <p>בטבע ישנם יצורים וצמחים רבים בעלי סימטריה מעגלית (כמו כוכב ים, פרח או פתית שלג). אם נסובב כוכב ים בעל 5 זרועות, כל זרוע נמצאת במרחק זוויתי שווה מזו שלצידה.</p>
+            </div>
+
+            <!-- חלק 2: מתמטיקה -->
+            <div class="station st-math">
+                <div class="st-title">🔴 חלק 2: מעבדת מתמטיקה - חלוקת המעגל</div>
+                <p>מעגל שלם מכיל <strong>360 מעלות</strong>. בכמה מעלות נצטרך לסובב כל זרוע בכוכב ים בעל 5 זרועות שוות? (חשבו: 360 חלקי 5)</p>
+                <div class="answer-box">
+                    <input type="number" id="ans_6_2_1" placeholder="מעלות">
+                    <button class="btn-check" onclick="checkNum('ans_6_2_1', 72, 'fb_6_2_1')">בדיקה</button>
+                    <span id="fb_6_2_1" class="feedback"></span>
+                </div>
+            </div>
+
+            <!-- חלק 3: קוד ו-Tinkercad מפורט -->
+            <div class="station st-code">
+                <div class="st-title">🟦 חלק 3: מעבדת קוד - יצירת כוכב ים ב-Tinkercad</div>
+                
+                <div class="tinker-steps">
+                    <strong>📍 איך מתחילים ואיפה לוחצים? (שלב אחרי שלב):</strong>
+                    <ol>
+                        <li>פתחו פרויקט Codeblocks חדש.</li>
+                        <li>מהקטגוריה הכתום-כהה <strong>Control (בקרה)</strong>, גררו בלוק <strong>Repeat (חזור)</strong> ושנו את המספר ל-<strong>5</strong>.</li>
+                        <li>נכנסים לקטגוריה הכחולה <strong>Shapes (צורות)</strong>, מביאים <strong>Cylinder (גליל)</strong> ומכניסים אותו **בתוך** בלוק הלולאה.</li>
+                        <li>נכנסים לקטגוריה הסגולה <strong>Modify (שינוי)</strong>, מביאים בלוק <strong>Rotate (סובב)</strong> ומכניסים מתחת לגליל (עדיין בתוך הלולאה).</li>
+                        <li>בבלוק הסיבוב: בוחרים ציר <strong>Z</strong> ורושמים זווית של <strong>72 מעלות</strong>.</li>
+                        <li>לחצו על <strong>Play ▶️</strong> וראו כיצד הלולאה מייצרת את זרועות הכוכב סביב המרכז!</li>
+                    </ol>
+                </div>
+
+                <strong>🧩 המבנה בבלוקים שלכם צריך להיראות כך:</strong>
+                <div class="block-container">
+                    <div class="block b-shape">צור אובייקט חדש [כוכב_ים]</div>
+                    <div class="block b-control">חזור [5] פעמים:</div>
+                    <div class="block b-shape indent-1">הוסף [גליל] (רדיוס: 3, גובה: 30)</div>
+                    <div class="block b-modify indent-1">סובב סביב ציר [ Z ] ב-[ 72 ] מעלות</div>
+                </div>
+
+                <div class="did-you-know">
+                    <strong>💡 הידעת?</strong> המילה "זווית" נמדדת במעלות עוד מתקופת בבל העתיקה, שם חילקו את המעגל ל-360 חלקים כי המספר 360 מתחלק בקלות בהרבה מספרים!
+                </div>
+
+                <div class="enrichment-box">
+                    <strong>🚀 אתגר העשרה:</strong>
+                    <p>איך ניצור פרח מרהיב בעל 8 עלי כותרת? בכמה מעלות נצטרך לסובב כל עלה כותרת בלולאה?</p>
+                    <details>
+                        <summary>💡 לחץ כאן לצפייה בפתרון האתגר</summary>
+                        <p>נשנה את הלולאה ל-<strong>8 פעמים</strong>, ובבלוק הסיבוב נרשום <strong>45 מעלות</strong> (מכיוון ש-360 / 8 = 45)!</p>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== שיעור 3 ==================== -->
+        <div id="u6-l3" class="page">
+            
+            <div class="lesson-goal">
+                <strong>🎯 מטרת השיעור:</strong> ללמוד כיצד ליצור חללים וחורים בצורות (Hole) ולאחד אותם בעזרת בלוק קיבוץ (Group) ליצירת עצמים شيמושיים כמו מחזיק מפתחות.
+            </div>
+
+            <!-- חלק 1: מדעים -->
+            <div class="station st-science">
+                <div class="st-title">🟢 חלק 1: מעבדת מדעים - חומר וריק (הסרת חומר)</div>
+                <p>בתעשייה יש שתי דרכים ליצור עצמים: "ייצור מתווסף" (הדפסת תלת-ממד) ו"ייצור מחסר" (כמו פיסול באבן או קידוח חור בעץ). ב-Tinkercad אנחנו משלבים בין שתי השיטות!</p>
+            </div>
+
+            <!-- חלק 2: מתמטיקה -->
+            <div class="station st-math">
+                <div class="st-title">🔴 חלק 2: מעבדת מתמטיקה - חישוב עובי דופן</div>
+                <p>רוחב הקובייה החיצונית הוא 20 מ"מ. יצרנו בתוכה חור ברוחב 16 מ"מ. מהו עובי הדופן שנשאר בכל צד? ((20 - 16) / 2)</p>
+                <div class="answer-box">
+                    <input type="number" id="ans_6_3_1" placeholder="עובי במ"מ">
+                    <button class="btn-check" onclick="checkNum('ans_6_3_1', 2, 'fb_6_3_1')">בדיקה</button>
+                    <span id="fb_6_3_1" class="feedback"></span>
+                </div>
+            </div>
+
+            <!-- חלק 3: קוד ו-Tinkercad מפורט -->
+            <div class="station st-code">
+                <div class="st-title">🟦 חלק 3: מעבדת קוד - עיצוב מחזיק מפתחות ב-Tinkercad</div>
+                
+                <div class="tinker-steps">
+                    <strong>📍 איך מתחילים ואיפה לוחצים? (שלב אחרי שלב):</strong>
+                    <ol>
+                        <li>פתחו פרויקט Codeblocks חדש.</li>
+                        <li>גררו בלוק <strong>Create New Object</strong>.</li>
+                        <li>מהקטגוריה הכחולה <strong>Shapes</strong>, גררו <strong>Box (תיבה)</strong> מלאה.</li>
+                        <li>גררו <strong>Cylinder (גליל)</strong> נוסף, אך בחלון המאפיינים שלו לחצו על עיגול ה-<strong>Hole (חור/אפור)</strong> במקום הצבע المלא!</li>
+                        <li>מהקטגוריה הסגולה <strong>Modify</strong>, גררו בלוק <strong>Move</strong> והזיזו את החור לקצה התיבה (למשל X: -20).</li>
+                        <li><strong>השלב החשוב ביותר:</strong> בסוף הקוד, מהקטגוריה הסגולה <strong>Modify</strong>, גררו בלוק <strong>Create Group (צור קבוצה)</strong>.</li>
+                        <li>לחצו על <strong>Play ▶️</strong> - רק לאחר הקיבוץ החור ייחצב בתוך התיבה!</li>
+                    </ol>
+                </div>
+
+                <strong>🧩 המבנה בבלוקים שלכם צריך להיראות כך:</strong>
+                <div class="block-container">
+                    <div class="block b-shape">צור אובייקט חדש [מחזיק_מפתחות]</div>
+                    <div class="block b-shape">הוסף [תיבה] (Solid, X:50, Y:20, Z:4)</div>
+                    <div class="block b-shape">הוסף [גליל] (Hole, קוטר:6, גובה:10)</div>
+                    <div class="block b-modify">הזז ב- [ X: -20 , Y: 0 , Z: 0 ]</div>
+                    <div class="block b-modify">צור קבוצה (Create Group)</div>
+                </div>
+
+                <div class="did-you-know">
+                    <strong>💡 הידעת?</strong> טכניקת החיבור והחיסור של צורות נקראת במחשבים "פונקציות בוליאניות" (Boolean Operations) והיא הבסיס לכל תוכנות ההנדסה והאדריכלות בעולם!
+                </div>
+
+                <div class="enrichment-box">
+                    <strong>🚀 אתגר העשרה:</strong>
+                    <p>איך נוסיף למחזיק המפתחות שלנו את השם שלנו בולט מעל המשטח?</p>
+                    <details>
+                        <summary>💡 לחץ כאן לצפייה בפתרון האתגר</summary>
+                        <p>נגרר בלוק <strong>Text (טקסט)</strong> מתוך קטגוריית Shapes, נרשום בו את השם שלנו, ונשתמש בבלוק <strong>Move ב-Z=4</strong> כדי להרים אותו בדיוק מעל המשטח!</p>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function setLesson(lId) {
+        // הסרת מיועדים פעילים
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.btn-lesson').forEach(b => b.classList.remove('active'));
+
+        // הפעלת העמוד הנבחר
+        let page = document.getElementById(lId);
+        if (page) page.classList.add('active');
+
+        // סימון הכפתור הפעיל בסרגל
+        let btn = Array.from(document.querySelectorAll('.btn-lesson')).find(b => b.getAttribute('onclick').includes(lId));
+        if (btn) btn.classList.add('active');
+    }
+
+    function checkText(id, keywords, fbId) {
+        let val = document.getElementById(id).value.trim().toLowerCase();
+        let fb = document.getElementById(fbId);
+        let ok = keywords.some(k => val.includes(k));
+        fb.innerText = ok ? "✓ נכון מאוד! כל הכבוד!" : "✗ לא מדויק, נסו שוב...";
+        fb.className = "feedback " + (ok ? "correct" : "incorrect");
+    }
+
+    function checkNum(id, expected, fbId) {
+        let val = parseFloat(document.getElementById(id).value);
+        let fb = document.getElementById(fbId);
+        let ok = (val === expected);
+        fb.innerText = ok ? "✓ תשובה מדויקת!" : "✗ חישוב לא נכון, נסו שוב";
+        fb.className = "feedback " + (ok ? "correct" : "incorrect");
+    }
+</script>
+
+</body>
+</html>

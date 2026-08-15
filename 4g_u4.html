@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מעבדת הרובוטיקה: Spike Prime - כיתה ד'</title>
+    <style>
+        :root {
+            --primary: #ffc800;
+            --secondary: #00a0e3;
+            --science: #16a34a;
+            --math: #dc2626;
+            --code: #e20074;
+            --assembly: #8b5cf6;
+            --enrichment: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0fdf4;
+            margin: 0;
+            padding: 20px;
+            color: #0f172a;
+            direction: rtl;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 3px solid var(--primary);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        header h1 { margin: 0; color: #1e293b; font-size: 1.8rem; }
+        header p { margin-top: 5px; color: #64748b; font-weight: 500; }
+
+        /* סרגל בלשוניות */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border: none;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 160, 227, 0.3);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+
+        .lesson-page { display: none; }
+        .lesson-page.active { display: block; }
+
+        .lesson-header {
+            background: #e0f2fe;
+            border-right: 6px solid var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* תיבת מטרת השיעור */
+        .lesson-goal-box {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #78350f;
+        }
+
+        /* תיבות תוכן */
+        .section-box {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-right: 6px solid #cbd5e1;
+        }
+
+        .st-science { border-color: var(--science); }
+        .st-math { border-color: var(--math); }
+        .st-assembly { border-color: var(--assembly); background: #f3e8ff; }
+        .st-code { border-color: var(--code); }
+        .st-did-you-know { border-color: #0284c7; background: #f0f9ff; }
+        .st-enrichment { border-color: var(--enrichment); background: #fffbe3; }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* הרכבה ותמונות */
+        .assembly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .step-card {
+            background: white;
+            border: 2px solid #ddd6fe;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+        }
+
+        .step-card.final-robot {
+            border: 3px solid #16a34a;
+            background: #f0fdf4;
+        }
+
+        .step-badge {
+            background: var(--assembly);
+            color: white;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .step-badge.final-badge { background: #16a34a; }
+
+        .step-img-container {
+            width: 100%;
+            height: 160px;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: #334155;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* שאלות ותשובות */
+        .question-box {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-top: 10px;
+        }
+
+        input[type="text"], input[type="number"] {
+            padding: 8px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .btn-check {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* אלמנט פתרון נפתח */
+        details {
+            margin-top: 10px;
+            background: #ffffff;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #b45309;
+        }
+
+        .solution-content {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #f59e0b;
+            color: #1e293b;
+        }
+
+        /* קוד Spike Prime */
+        .spike-code-container {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Consolas', monospace;
+            direction: ltr;
+            text-align: left;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .b-events { background: #ffb700; color: black; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .b-motors { background: #00a0e3; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .b-move { background: #e20074; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .b-control { background: #ff8c00; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .b-sensors { background: #00b0ca; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+
+        /* סימולטור */
+        .sim-card {
+            background: #0f172a;
+            color: white;
+            border-radius: 14px;
+            padding: 18px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .hub-display {
+            width: 110px;
+            height: 110px;
+            background: #ffc800;
+            border-radius: 12px;
+            margin: 0 auto 15px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .hub-matrix {
+            width: 60px;
+            height: 60px;
+            background: #000;
+            margin: 15px auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        .led { background: #334155; border-radius: 50%; }
+        .led.active { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+
+        .sim-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--code);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .feedback-msg { font-weight: bold; margin-right: 10px; }
+        .correct { color: #16a34a; }
+        .incorrect { color: #dc2626; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>🤖 מעבדת הרובוטיקה: Spike Prime - כיתה ד'</h1>
+        <p>חוברת לימוד אינטראקטיבית | מדעים, מתמטיקה, הוראות הרכבה, קוד והעשרה</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab(1)">⚙️ שיעור 1</button>
+        <button class="tab-btn" onclick="switchTab(2)">🦇 שיעור 2</button>
+        <button class="tab-btn" onclick="switchTab(3)">🎨 שיעור 3</button>
+        <button class="tab-btn" onclick="switchTab(4)">🦾 שיעור 4</button>
+        <button class="tab-btn" onclick="switchTab(5)">🧭 שיעור 5</button>
+        <button class="tab-btn" onclick="switchTab(6)">⚙️ שיעור 6</button>
+        <button class="tab-btn" onclick="switchTab(7)">🏆 שיעור 7</button>
+    </div>
+
+    <div class="grid-layout">
+        <div id="lessons-container">
+
+            <!-- שיעור 1 -->
+            <div id="lesson1" class="lesson-page active">
+                <div class="lesson-header">
+                    <h2>⚙️ שיעור 1: בסיס הנסיעה הראשוני</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> להרכיב בסיס נסיעה יציב בעל 2 מנועים, להבין את מושג החיכוך, ולכתוב קוד ראשון להנעת הרובוט למרחק מוגדר.
+                </div>
+
+                <div class="section-box st-did-you-know">
+                    <div class="section-title">💡 הידעת?</div>
+                    <p>הרובוטים הראשונים שנשלחו לרובר בחלל השתמשו בגלגלים מיוחדים ללא אוויר! החיכוך של הגלגל עם אדמת מאדים הוא זה שמאפשר לו לנסוע מבלי להחליק.</p>
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 חלק 1: מעבדת מדעים - חקר חיכוך</div>
+                    <p>איזה משטח יגרום לחיכוך גבוה יותר בגלגלים?</p>
+                    <div class="question-box">
+                        <input type="text" id="q1_1" placeholder="שטיח / רצפה חלקה">
+                        <button class="btn-check" onclick="checkText('q1_1', 'שטיח', 'fb1_1')">בדוק</button>
+                        <span id="fb1_1" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 חלק 2: מעבדת מתמטיקה - היקף הגלגל</div>
+                    <p>היקף הגלגל הוא 17.5 ס"מ. מה המרחק שיעבור הרובוט ב-2 סיבובים?</p>
+                    <div class="question-box">
+                        <input type="number" id="q1_2" placeholder="ס"מ">
+                        <button class="btn-check" onclick="checkNum('q1_2', 35, 'fb1_2')">בדוק</button>
+                        <span id="fb1_2" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-assembly">
+                    <div class="section-title">🛠️ חלק 3: הוראות הרכבה וחלקי הלגו</div>
+                    <div class="assembly-grid">
+                        <div class="step-card">
+                            <span class="step-badge">שלב 1: הרכזת (Hub)</span>
+                            <div class="step-img-container">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='24' fill='%23FFD000'/><rect x='30' y='30' width='140' height='140' rx='16' fill='%23333333'/><g fill='%23555'><circle cx='60' cy='60' r='8'/><circle cx='80' cy='60' r='8'/><circle cx='100' cy='60' r='8'/><circle cx='120' cy='60' r='8'/><circle cx='140' cy='60' r='8'/><circle cx='60' cy='100' r='8'/><circle cx='80' cy='100' r='8'/><circle cx='100' cy='100' r='12' fill='%2300A0E3'/><circle cx='120' cy='100' r='8'/><circle cx='140' cy='100' r='8'/><circle cx='60' cy='140' r='8'/><circle cx='80' cy='140' r='8'/><circle cx='100' cy='140' r='8'/><circle cx='120' cy='140' r='8'/><circle cx='140' cy='140' r='8'/></g></svg>" alt="Spike Hub">
+                            </div>
+                            <div class="step-desc">קחו את הרכזת הצהובה הראשית (Hub).</div>
+                        </div>
+                        <div class="step-card final-robot">
+                            <span class="step-badge final-badge">תוצר סופי: בסיס נסיעה</span>
+                            <div class="step-img-container">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='50' y='40' width='100' height='120' rx='16' fill='%23FFD000' stroke='%23333' stroke-width='4'/><rect x='20' y='60' width='25' height='70' rx='6' fill='%23222'/><rect x='155' y='60' width='25' height='70' rx='6' fill='%23222'/><circle cx='100' cy='140' r='12' fill='%23CCCCCC'/><text x='100' y='25' font-size='13' font-weight='bold' text-anchor='middle' font-family='sans-serif' fill='%2316A34A'>בסיס הנסיעה המושלם</text></svg>" alt="Final Robot Lesson 1">
+                            </div>
+                            <div class="step-desc">כך נראה בסיס הנסיעה המורכב בסוף השיעור!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 חלק 4: מעבדת קוד - נסיעה קדימה</div>
+                    <div class="spike-code-container">
+                        <span class="b-events">when program starts</span><br>
+                        ├─ <span class="b-motors">set movement motors to [A and B]</span><br>
+                        └─ <span class="b-move">move [straight] for [2] [rotations]</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p><strong>אתגר התכנות:</strong> שנו את הקוד כך שהרובוט ייסע 2 סיבובים קדימה, יעצור לשנייה אחת, ואז יחזור 2 סיבובים אחורה לבסיס!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <strong>פתרון מוצע:</strong><br>
+                            1. מוסיפים בלוק <code>move [straight] for [2] [rotations]</code>.<br>
+                            2. מוסיפים בלוק בבקרה <code>wait [1] seconds</code>.<br>
+                            3. מוסיפים בלוק תנועה <code>move [backwards] for [2] [rotations]</code>.
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 2 -->
+            <div id="lesson2" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🦇 שיעור 2: חיישן מרחק</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> להכיר את חיישן המרחק האולטרסוני, להבין כיצד גלי קול מודדים מרחק, ולתכנת את הרובוט לעצור באופן אוטונומי לפני מכשול.
+                </div>
+
+                <div class="section-box st-did-you-know">
+                    <div class="section-title">💡 הידעת?</div>
+                    <p>חיישן המרחק של הרובוט עובד בדיוק כמו המערכת של עטלפים ולווייתנים! הוא פולט גל קול בתדר גבוה מאוד (שהאדם לא יכול לשמוע) ומודד כמה זמן לוקח לו לחזור.</p>
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 חלק 1: מעבדת מדעים - אקולוקציה</div>
+                    <p>איזו חיה משתמשת בגלי קול כדי לנווט בחושך?</p>
+                    <div class="question-box">
+                        <input type="text" id="q2_1" placeholder="תשובתך...">
+                        <button class="btn-check" onclick="checkText('q2_1', 'עטלף', 'fb2_1')">בדוק</button>
+                        <span id="fb2_1" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 חלק 2: מעבדת מתמטיקה - מרחק בטוח</div>
+                    <p>אם התנאי הוא מרחק &lt; 10 ס"מ, והמרחק הנמדד הוא 7 ס"מ - האם הרובוט יעצור?</p>
+                    <div class="question-box">
+                        <button class="btn-check" onclick="setFeedback('fb2_2', '✓ נכון! 7 קטן מ-10 ולכן הוא יעצור.', true)">כן</button>
+                        <button class="btn-check" style="background:#dc2626;" onclick="setFeedback('fb2_2', '✗ שגוי, 7 קטן מ-10!', false)">לא</button>
+                        <span id="fb2_2" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-assembly">
+                    <div class="section-title">🛠️ חלק 3: הוראות הרכבה - חיישן מרחק</div>
+                    <div class="assembly-grid">
+                        <div class="step-card final-robot">
+                            <span class="step-badge final-badge">תוצר סופי: רובוט עם עיניים</span>
+                            <div class="step-img-container">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='50' y='50' width='100' height='110' rx='16' fill='%23FFD000' stroke='%23333' stroke-width='4'/><rect x='20' y='70' width='25' height='70' rx='6' fill='%23222'/><rect x='155' y='70' width='25' height='70' rx='6' fill='%23222'/><rect x='60' y='20' width='80' height='35' rx='8' fill='%23FFFFFF' stroke='%2300A0E3' stroke-width='4'/><circle cx='80' cy='37' r='8' fill='%2300A0E3'/><circle cx='120' cy='37' r='8' fill='%2300A0E3'/><text x='100' y='185' font-size='13' font-weight='bold' text-anchor='middle' font-family='sans-serif' fill='%2316A34A'>רובוט מוכן עם חיישן מרחק</text></svg>" alt="Final Robot Lesson 2">
+                            </div>
+                            <div class="step-desc">כך נראה הרובוט השלם כולל חיישן המרחק בחזית!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 חלק 4: מעבדת קוד - עצירה לפני מכשול</div>
+                    <div class="spike-code-container">
+                        <span class="b-events">when program starts</span><br>
+                        ├─ <span class="b-move">start moving [straight]</span><br>
+                        ├─ <span class="b-control">wait until < <span class="b-sensors">distance [C]</span> < [10] cm ></span><br>
+                        └─ <span class="b-move">stop moving</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p><strong>מכונית אוטונומית חכמה:</strong> תכננו את הרובוט כך שכאשר הוא מזהה מכשול מקרוב (פחות מ-10 ס"מ), הוא לא רק יעצור אלא גם יציג פרצוף עצוב במסך ה-Hub וישמיע צפצוף אזהרה!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <strong>פתרון מוצע:</strong><br>
+                            לאחר הבלוק <code>stop moving</code>, נוסיף:<br>
+                            1. <code>display [sad face]</code> מהרכיבים הסגולים.<br>
+                            2. <code>play sound [beep] until done</code> מרכיבי הקול.
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 3 -->
+            <div id="lesson3" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🎨 שיעור 3: חיישן צבע</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> להבין כיצד חיישן האור והצבע מזהה אורך גל של אור מוחזר, ולתכנת את הרובוט לזהות צבעים שונים ולעצור על קו אדום.
+                </div>
+
+                <div class="section-box st-did-you-know">
+                    <div class="section-title">💡 הידעת?</div>
+                    <p>מפעלים מודרניים משתמשים בחיישני צבע כדי למיין פירות וירקות במהירות שיא! רובוט מסוגל לבדוק אלפי תפוחים בשעה ולזהות תפוח ירוק או אדום לפי האור המוחזר ממנו.</p>
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 חלק 1: מעבדת מדעים - החזרת אור</div>
+                    <p>איזה צבע מחזיר את כמות האור הגדולה ביותר?</p>
+                    <div class="question-box">
+                        <input type="text" id="q3_1" placeholder="לבן / שחור">
+                        <button class="btn-check" onclick="checkText('q3_1', 'לבן', 'fb3_1')">בדוק</button>
+                        <span id="fb3_1" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 חלק 2: מעבדת מתמטיקה - חישוב אחוזים</div>
+                    <p>משטח לבן מראה 90% אור ושחור 10%. מהו ה-Threshold (סף) הממוצע?</p>
+                    <div class="question-box">
+                        <input type="number" id="q3_2" placeholder="%">
+                        <button class="btn-check" onclick="checkNum('q3_2', 50, 'fb3_2')">בדוק</button>
+                        <span id="fb3_2" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-assembly">
+                    <div class="section-title">🛠️ חלק 3: הוראות הרכבה - חיישן צבע</div>
+                    <div class="assembly-grid">
+                        <div class="step-card final-robot">
+                            <span class="step-badge final-badge">תוצר סופי: עוקב קווים</span>
+                            <div class="step-img-container">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='50' y='40' width='100' height='110' rx='16' fill='%23FFD000' stroke='%23333' stroke-width='4'/><rect x='20' y='60' width='25' height='70' rx='6' fill='%23222'/><rect x='155' y='60' width='25' height='70' rx='6' fill='%23222'/><rect x='75' y='140' width='50' height='30' rx='6' fill='%23FFF' stroke='%2316A34A' stroke-width='4'/><line x1='10' y1='185' x2='190' y2='185' stroke='%23DC2626' stroke-width='8'/><text x='100' y='25' font-size='13' font-weight='bold' text-anchor='middle' font-family='sans-serif' fill='%2316A34A'>רובוט מורכב מעל הריצפה</text></svg>" alt="Final Robot Lesson 3">
+                            </div>
+                            <div class="step-desc">הרובוט המושלם עם חיישן צבע מעל המסלול!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 חלק 4: מעבדת קוד - זיהוי צבע אדום</div>
+                    <div class="spike-code-container">
+                        <span class="b-events">when program starts</span><br>
+                        ├─ <span class="b-move">start moving [straight]</span><br>
+                        ├─ <span class="b-control">wait until < <span class="b-sensors">color [D]</span> == [red] ></span><br>
+                        └─ <span class="b-move">stop moving</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p><strong>אתגר הרמזור:</strong> תכננו קוד שבו הרובוט נוסע עד שהוא רואה צבע צהוב - אז הוא מאיט את המהירות ל-20%, וכאשר הוא מגיע לצבע אדום - הוא עוצר לחלוטין!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <strong>פתרון מוצע:</strong><br>
+                            1. <code>start moving</code><br>
+                            2. <code>wait until [color == yellow]</code><br>
+                            3. <code>set movement speed to [20]%</code><br>
+                            4. <code>wait until [color == red]</code><br>
+                            5. <code>stop moving</code>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 4 -->
+            <div id="lesson4" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🦾 שיעור 4: חיישן כוח (Force Sensor)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> ללמוד על כוחות פיזיקליים, לדעת כיצד החיישן מודד עוצמת לחיצה בניוטון, ולבנות פגוש חכם שמגיב לנגיעה.
+                </div>
+
+                <div class="section-box st-did-you-know">
+                    <div class="section-title">💡 הידעת?</div>
+                    <p>יחידת המידה של כוח נקראת "ניוטון" על שם המדען אייזק ניוטון. כוח של 1 ניוטון שווה בערך למשקל של תפוח קטן שנח על היד שלכם!</p>
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 חלק 1: מעבדת מדעים - לחץ ומגע</div>
+                    <p>מה מודד חיישן הכוח בעת לחיצה?</p>
+                    <div class="question-box">
+                        <input type="text" id="q4_1" placeholder="כוח / משקל">
+                        <button class="btn-check" onclick="checkText('q4_1', 'כוח', 'fb4_1')">בדוק</button>
+                        <span id="fb4_1" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 חלק 2: מעבדת מתמטיקה - מדידת עוצמה</div>
+                    <p>החיישן מודד כוח מ-0 עד 10 ניוטון. לחיצה בינונית היא 5 ניוטון. מה התוצאה ב-50% כוח?</p>
+                    <div class="question-box">
+                        <input type="number" id="q4_2" placeholder="ניוטון">
+                        <button class="btn-check" onclick="checkNum('q4_2', 5, 'fb4_2')">בדוק</button>
+                        <span id="fb4_2" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-assembly">
+                    <div class="section-title">🛠️ חלק 3: הוראות הרכבה - חיישן כוח ופגוש</div>
+                    <div class="assembly-grid">
+                        <div class="step-card final-robot">
+                            <span class="step-badge final-badge">תוצר סופי: רובוט מגן</span>
+                            <div class="step-img-container">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='50' y='50' width='100' height='110' rx='16' fill='%23FFD000' stroke='%23333' stroke-width='4'/><rect x='20' y='70' width='25' height='70' rx='6' fill='%23222'/><rect x='155' y='70' width='25' height='70' rx='6' fill='%23222'/><rect x='40' y='20' width='120' height='25' rx='6' fill='%238B5CF6'/><text x='100' y='185' font-size='13' font-weight='bold' text-anchor='middle' font-family='sans-serif' fill='%2316A34A'>רובוט עם פגוש חזיתי</text></svg>" alt="Final Robot Lesson 4">
+                            </div>
+                            <div class="step-desc">הרובוט השלם עם פגוש כוח מוכן לזיהוי מגע!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 חלק 4: מעבדת קוד - תגובה לבלם</div>
+                    <div class="spike-code-container">
+                        <span class="b-events">when program starts</span><br>
+                        ├─ <span class="b-move">start moving [straight]</span><br>
+                        ├─ <span class="b-control">wait until < <span class="b-sensors">force sensor [B] is pressed</span> ></span><br>
+                        └─ <span class="b-move">stop moving</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p><strong>כפתור הפעלה כפול:</strong> תכננו קוד שבו הרובוט אינו מתחיל לנסוע עד שמישהו לוחץ חזק על חיישן הכוח (כוח &gt; 7 ניוטון)!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <strong>פתרון מוצע:</strong><br>
+                            1. <code>wait until < force sensor > 7 N ></code> בראש התוכנית.<br>
+                            2. <code>start moving [straight]</code> רק לאחר הלחיצה!
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 5 -->
+            <div id="lesson5" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🧭 שיעור 5: חיישן הגירוסקופ (כיוון וזווית)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> להבין כיצד חיישן הגירוסקופ הפנימי מודד זוויות במרחב (Yaw, Pitch, Roll), ולתכנת פניות מדויקות של 90 ו-180 מעלות.
+                </div>
+
+                <div class="section-box st-did-you-know">
+                    <div class="section-title">💡 הידעת?</div>
+                    <p>בכל טלפון חכם (סמארטפון) מותקן חיישן גירוסקופ זעיר! הוא זה שמשנה את תמונת המסך מלאנורמה לאנכי כשאתם מסובבים את המכשיר.</p>
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 חלק 1: מעבדת מדעים - ניווט ואינרציה</div>
+                    <p>איזה חיישן פנימי בתוך ה-Hub מזהה שינוי בכיוון ובזווית הסיבוב?</p>
+                    <div class="question-box">
+                        <input type="text" id="q5_1" placeholder="גירוסקופ / חיישן מרחק">
+                        <button class="btn-check" onclick="checkText('q5_1', 'גירוסקופ', 'fb5_1')">בדוק</button>
+                        <span id="fb5_1" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 חלק 2: מעבדת מתמטיקה - חישוב זוויות</div>
+                    <p>כדי לבצע סיבוב פרסה מלא לכיוון הנגדי, לכמה מעלות צריך להסתובב?</p>
+                    <div class="question-box">
+                        <input type="number" id="q5_2" placeholder="מעלות">
+                        <button class="btn-check" onclick="checkNum('q5_2', 180, 'fb5_2')">בדוק</button>
+                        <span id="fb5_2" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-assembly">
+                    <div class="section-title">🛠️ חלק 3: הוראות הרכבה - יישור ה-Hub</div>
+                    <div class="assembly-grid">
+                        <div class="step-card final-robot">
+                            <span class="step-badge final-badge">תוצר סופי: רובוט מנווט</span>
+                            <div class="step-img-container">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='50' y='50' width='100' height='110' rx='16' fill='%23FFD000' stroke='%23333' stroke-width='4'/><rect x='20' y='70' width='25' height='70' rx='6' fill='%23222'/><rect x='155' y='70' width='25' height='70' rx='6' fill='%23222'/><path d='M 70 30 A 30 30 0 0 1 130 30' fill='none' stroke='%23E20074' stroke-width='6'/><text x='100' y='185' font-size='13' font-weight='bold' text-anchor='middle' font-family='sans-serif' fill='%2316A34A'>רובוט מסתובב ב-90 מעלות</text></svg>" alt="Final Robot Lesson 5">
+                            </div>
+                            <div class="step-desc">הרובוט מוכן לבצע פניות מדויקות במרחב!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 חלק 4: מעבדת קוד - פנייה מדויקת של 90 מעלות</div>
+                    <div class="spike-code-container">
+                        <span class="b-events">when program starts</span><br>
+                        ├─ <span class="b-sensors">reset yaw angle</span><br>
+                        ├─ <span class="b-move">start turning [right]</span><br>
+                        ├─ <span class="b-control">wait until < <span class="b-sensors">yaw angle</span> > [90] ></span><br>
+                        └─ <span class="b-move">stop moving</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p><strong>אתגר הריבוע:</strong> תכננו לולאה שגורמת לרובוט לנסוע קדימה ולפנות ב-90 מעלות בדיוק 4 פעמים, כך שהוא ישלים מסלול של ריבוע שלם!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <strong>פתרון מוצע:</strong><br>
+                            משתמשים בלולאה <code>repeat [4] times</code>:<br>
+                            1. <code>move [straight] for [2] rotations</code><br>
+                            2. <code>reset yaw angle</code><br>
+                            3. <code>start turning [right]</code><br>
+                            4. <code>wait until < yaw angle > 90 ></code><br>
+                            5. <code>stop moving</code>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 6 -->
+            <div id="lesson6" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>⚙️ שיעור 6: גלגלי שיניים (תמסורת כוח)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> לחקור את יחסי התמסורת (Gear Ratio) בין גלגלי שיניים בגדלים שונים, ולהבין את המאזן בין כוח למהירות.
+                </div>
+
+                <div class="section-box st-did-you-know">
+                    <div class="section-title">💡 הידעת?</div>
+                    <p>באופני הרים יש מערכת שלמה של גלגלי שיניים! כשאתם עולים בעלייה תלולה, אתם מעבירים לגלגל שיניים גדול כדי לקבל יותר כוח, על חשבון המהירות.</p>
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 חלק 1: מעבדת מדעים - יחס תמסורת</div>
+                    <p>כאשר גלגל שיניים קטן מסובב גלגל שיניים גדול - מה יגדל: הכוח או המהירות?</p>
+                    <div class="question-box">
+                        <input type="text" id="q6_1" placeholder="כוח / מהירות">
+                        <button class="btn-check" onclick="checkText('q6_1', 'כוח', 'fb6_1')">בדוק</button>
+                        <span id="fb6_1" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 חלק 2: מעבדת מתמטיקה - חישוב שיניים</div>
+                    <p>גלגל קטן של 12 שיניים מניע גלגל גדול של 36 שיניים. כמה סיבובים יעשה הקטן עבור סיבוב אחד של הגדול?</p>
+                    <div class="question-box">
+                        <input type="number" id="q6_2" placeholder="סיבובים">
+                        <button class="btn-check" onclick="checkNum('q6_2', 3, 'fb6_2')">בדוק</button>
+                        <span id="fb6_2" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-assembly">
+                    <div class="section-title">🛠️ חלק 3: הוראות הרכבה - זרוע גלגלי שיניים</div>
+                    <div class="assembly-grid">
+                        <div class="step-card final-robot">
+                            <span class="step-badge final-badge">תוצר סופי: זרוע מכנית</span>
+                            <div class="step-img-container">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='50' y='60' width='100' height='100' rx='16' fill='%23FFD000' stroke='%23333' stroke-width='4'/><circle cx='100' cy='80' r='25' fill='%23E20074'/><rect x='90' y='20' width='20' height='70' rx='6' fill='%2300A0E3'/><text x='100' y='185' font-size='13' font-weight='bold' text-anchor='middle' font-family='sans-serif' fill='%2316A34A'>רובוט עם זרוע מורכבת</text></svg>" alt="Final Robot Lesson 6">
+                            </div>
+                            <div class="step-desc">הרובוט השלם כולל זרוע מרימה המופעלת בגיר!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 חלק 4: מעבדת קוד - הרמת זרוע בעוצמה</div>
+                    <div class="spike-code-container">
+                        <span class="b-events">when program starts</span><br>
+                        ├─ <span class="b-motors">set motor [E] speed to [30]%</span><br>
+                        └─ <span class="b-motors">run motor [E] for [1] [rotations]</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה</div>
+                    <p><strong>המנוף החכם:</strong> תכננו את הזרוע כך שתורם למעלה, תמתין 2 שניות, ואז תרד חזרה למטה במהירות איטית כדי לא להפיל חפצים!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <strong>פתרון מוצע:</strong><br>
+                            1. <code>run motor [E] for [1] rotations [clockwise]</code><br>
+                            2. <code>wait [2] seconds</code><br>
+                            3. <code>set motor [E] speed to [10]%</code><br>
+                            4. <code>run motor [E] for [1] rotations [counterclockwise]</code>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- שיעור 7 -->
+            <div id="lesson7" class="lesson-page">
+                <div class="lesson-header">
+                    <h2>🏆 שיעור 7: רובר החלל האוטונומי (פרויקט מסכם)</h2>
+                </div>
+
+                <div class="lesson-goal-box">
+                    🎯 <strong>מטרת השיעור:</strong> לשלב את כל החיישנים, המנועים והמושגים שנלמדו במהלך הקורס לפרויקט רובוטי אוטונומי מלא.
+                </div>
+
+                <div class="section-box st-did-you-know">
+                    <div class="section-title">💡 הידעת?</div>
+                    <p>בגלל המרחק האדיר בין כדור הארץ למאדים, לקוד שנשלח מורחב לוקח בין 5 ל-20 דקות להגיע! לכן הרוברים בחלל חייבים להיות 100% אוטונומיים לקבלת החלטות בזמן אמת.</p>
+                </div>
+
+                <div class="section-box st-science">
+                    <div class="section-title">🟢 חלק 1: מעבדת מדעים - חקר החלל</div>
+                    <p>איזה רכב רובוטי אוטונומי חוקר כיום את פני שטח כוכב לכת מאדים?</p>
+                    <div class="question-box">
+                        <input type="text" id="q7_1" placeholder="תשובתך...">
+                        <button class="btn-check" onclick="checkText('q7_1', 'רובר', 'fb7_1')">בדוק</button>
+                        <span id="fb7_1" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-math">
+                    <div class="section-title">🔴 חלק 2: מעבדת מתמטיקה - תכנון מסלול</div>
+                    <p>הרובר צריך לנוע 40 ס"מ, לפנות ב-90 מעלות ולנסוע עוד 20 ס"מ. מה המרחק הכולל שיעבור בקו ישר?</p>
+                    <div class="question-box">
+                        <input type="number" id="q7_2" placeholder="ס"מ">
+                        <button class="btn-check" onclick="checkNum('q7_2', 60, 'fb7_2')">בדוק</button>
+                        <span id="fb7_2" class="feedback-msg"></span>
+                    </div>
+                </div>
+
+                <div class="section-box st-assembly">
+                    <div class="section-title">🛠️ חלק 3: הוראות הרכבה - רובר החלל המלא</div>
+                    <div class="assembly-grid">
+                        <div class="step-card final-robot">
+                            <span class="step-badge final-badge">תוצר סופי: רובר החלל</span>
+                            <div class="step-img-container">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='50' y='50' width='100' height='100' rx='16' fill='%23FFD000' stroke='%23333' stroke-width='4'/><rect x='15' y='60' width='30' height='80' rx='6' fill='%23222'/><rect x='155' y='60' width='30' height='80' rx='6' fill='%23222'/><rect x='60' y='20' width='80' height='25' rx='6' fill='%2300A0E3'/><rect x='75' y='155' width='50' height='25' rx='6' fill='%2316A34A'/><text x='100' y='192' font-size='12' font-weight='bold' text-anchor='middle' font-family='sans-serif' fill='%2316A34A'>רובר חלל אוטונומי מושלם!</text></svg>" alt="Final Space Rover">
+                            </div>
+                            <div class="step-desc">רובר החלל המורכב והשלם, מוכן למשימה האוטונומית בחלל!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box st-code">
+                    <div class="section-title">🟦 חלק 4: מעבדת קוד - משימת חלל מלאה</div>
+                    <div class="spike-code-container">
+                        <span class="b-events">when program starts</span><br>
+                        ├─ <span class="b-move">start moving [straight]</span><br>
+                        ├─ <span class="b-control">wait until < <span class="b-sensors">distance [C]</span> < [15] cm ></span><br>
+                        ├─ <span class="b-move">turn [right] for [90] degrees</span><br>
+                        └─ <span class="b-move">move [straight] for [3] [rotations]</span>
+                    </div>
+                </div>
+
+                <div class="section-box st-enrichment">
+                    <div class="section-title">🚀 פעילות העשרה מסכמת</div>
+                    <p><strong>משימת הניצחון בחלל:</strong> כתבו תוכנית שבה הרובר נוסע קדימה. אם הוא רואה מכשול - הוא פונה 90 מעלות ימינה. אם הוא מזהה אבן חלל (משטח אדום) - הוא עוצר ומריים את הזרוע לקחת דגימה!</p>
+                    <details>
+                        <summary>🔍 לחץ לצפייה בפתרון הפעילות</summary>
+                        <div class="solution-content">
+                            <strong>פתרון מוצע:</strong><br>
+                            משלבים תנאי <code>forever</code> עם בקרות חיישנים:<br>
+                            1. <code>if < distance < 15 > then turn right 90</code><br>
+                            2. <code>if < color == red > then [stop moving, run motor E for 1 rotation]</code>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- סימולטור צדי -->
+        <div class="sim-card">
+            <h3>🎮 סימולטור Spike Hub</h3>
+            <div class="hub-display">
+                <div class="hub-matrix" id="hubMatrix"></div>
+            </div>
+            <button class="sim-btn" onclick="runSim()">▶ הרץ קוד</button>
+            <p id="simStatus" style="font-size: 0.85rem; margin-top: 10px; color: #94a3b8; text-align: center;">מוכן להרצה</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // יצירת מטריצת 5x5 ל-Hub
+    const matrix = document.getElementById('hubMatrix');
+    for (let i = 0; i < 25; i++) {
+        let led = document.createElement('div');
+        led.className = 'led';
+        led.id = 'led-' + i;
+        matrix.appendChild(led);
+    }
+
+    let currentTab = 1;
+
+    function switchTab(tabIndex) {
+        currentTab = tabIndex;
+        document.querySelectorAll('.lesson-page').forEach((el, idx) => {
+            el.classList.toggle('active', (idx + 1) === tabIndex);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', (idx + 1) === tabIndex);
+        });
+        clearMatrix();
+        document.getElementById('simStatus').innerText = "מוכן להרצת שיעור " + tabIndex;
+    }
+
+    function checkText(inputId, keyword, fbId) {
+        let val = document.getElementById(inputId).value.trim();
+        if (val.includes(keyword)) {
+            setFeedback(fbId, "✓ כל הכבוד! תשובה נכונה!", true);
+        } else {
+            setFeedback(fbId, "✗ נסו שוב...", false);
+        }
+    }
+
+    function checkNum(inputId, expectedNum, fbId) {
+        let val = parseFloat(document.getElementById(inputId).value);
+        if (val === expectedNum) {
+            setFeedback(fbId, "✓ תשובה מדויקת!", true);
+        } else {
+            setFeedback(fbId, "✗ נסו שוב...", false);
+        }
+    }
+
+    function setFeedback(fbId, text, isCorrect) {
+        let fb = document.getElementById(fbId);
+        fb.innerText = text;
+        fb.className = "feedback-msg " + (isCorrect ? "correct" : "incorrect");
+    }
+
+    function clearMatrix() {
+        for (let i = 0; i < 25; i++) {
+            document.getElementById('led-' + i).classList.remove('active');
+        }
+    }
+
+    function runSim() {
+        let st = document.getElementById('simStatus');
+        st.innerText = "🚀 מריץ תוכנית ב-Hub...";
+        clearMatrix();
+
+        if (currentTab === 1) {
+            [2, 7, 12, 17, 22].forEach(i => document.getElementById('led-' + i)?.classList.add('active'));
+            setTimeout(() => { st.innerText = "✅ נסיעה 2 סיבובים הושלמה!"; }, 1000);
+        } else if (currentTab === 5) {
+            [2, 6, 10, 14, 18, 22].forEach(i => document.getElementById('led-' + i)?.classList.add('active'));
+            setTimeout(() => { st.innerText = "🧭 פנייה של 90 מעלות בוצעה!"; }, 1000);
+        } else {
+            [0, 4, 6, 8, 12, 16, 18, 20, 24].forEach(i => document.getElementById('led-' + i)?.classList.add('active'));
+            setTimeout(() => { st.innerText = "🛑 זיהוי חיישן - תוכנית בוצעה!"; }, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
